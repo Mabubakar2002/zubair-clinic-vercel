@@ -363,9 +363,98 @@ footer h4{color:#bfe1ff}footer a:hover{color:#fff}
 .faq-list details p{margin:10px 0 0;color:var(--muted);font-size:14px}
 @media(max-width:900px){.sgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.sgrid{grid-template-columns:1fr}}
+.nutri-banner{background:linear-gradient(135deg,#082a55,#1769b8 60%,#2386dd);color:#fff;border-radius:26px;padding:clamp(26px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;box-shadow:0 20px 50px rgba(8,42,85,.18)}
+.nutri-banner .eyebrow{color:#bfe1ff}
+.nutri-banner h2{color:#fff;margin:6px 0 10px}
+.nutri-banner .lead{color:#eaf5ff;margin:0;max-width:600px}
+.nutri-panel{display:none;margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3.5vw,38px);box-shadow:var(--sh)}
+.nutri-panel.open{display:block;animation:pop .25s}
+.nutri-panel.ur{direction:rtl;font-family:"Noto Nastaliq Urdu","Segoe UI",Tahoma,Poppins,sans-serif}
+.nutri-panel.ur .print-head-meta{text-align:left}
+.nutri-panel.ur .nutri-table th{text-align:right}
+.nutri-head-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn.lang-btn{background:#edf5ff;color:#123b67;border:1.5px solid #1769b8;padding:8px 16px;font-size:13px;font-weight:700}
+.btn.lang-btn:hover{background:#1769b8;color:#fff}
+.nutri-form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.nutri-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.nutri-actions .btn{width:auto}
+.nutri-result{display:none;margin-top:28px;border-top:2px dashed var(--line);padding-top:26px}
+.nutri-result.open{display:block}
+.print-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid var(--green);margin-bottom:18px}
+.print-head-left{display:flex;align-items:center;gap:14px}
+.print-head-left img{height:56px;width:auto}
+.print-head-title{font-size:19px;font-weight:800;color:#123b67;line-height:1.2}
+.print-head-sub{font-size:12px;color:var(--muted)}
+.print-head-meta{text-align:right;font-size:12px;color:var(--muted);line-height:1.5}
+.nutri-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.nutri-stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.nutri-stat small{display:block;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.nutri-stat strong{display:block;font-size:15px;color:#123b67;margin-top:2px}
+.nutri-stat.ok-stat{border-color:#25a05a;background:#edf9f2}
+.nutri-stat.warn-stat{border-color:#e09f1f;background:#fff9eb}
+.nutri-steps{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+.nutri-step-pill{padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;background:#edf5ff;color:#60748e;border:1px solid var(--line);cursor:pointer}
+.nutri-step-pill.active{background:var(--green);color:#fff;border-color:var(--green)}
+.nutri-step-pill.done{background:#e7f6ee;color:#14624a;border-color:#9ad6b5}
+.nutri-step-box{display:none}
+.nutri-step-box.active{display:block;animation:pop .2s}
+.ing-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.ing-chip{background:#edf5ff;border:1px solid #b9d5f2;color:#123b67;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s}
+.ing-chip:hover{background:#1769b8;color:#fff;border-color:#1769b8}
+.ing-add-grid{display:grid;grid-template-columns:1.8fr 1.2fr .8fr .7fr .7fr auto;gap:10px;align-items:end;background:#f7fbff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.ing-added-list{display:grid;gap:8px;margin-top:14px}
+.ing-added-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px}
+.ing-added-item b{color:#123b67}
+.ing-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#edf5ff;color:#1769b8;margin-left:6px}
+.nutri-change-banner{display:none;margin-bottom:16px;padding:14px 16px;border-radius:14px;background:#fff7e6;border:1.5px solid #f0b429;color:#4a3200;font-size:13px;line-height:1.55}
+.nutri-change-banner.show{display:block}
+.nutri-change-banner strong{color:#8a5300}
+.nutri-change-list{margin:6px 0 0;padding-left:18px}
+.row-changed{background:#fffdf4}
+.diff-tag{display:inline-block;margin-top:3px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:#fff0cc;color:#8a5300}
+.dm-cell{font-size:12px;font-weight:700;color:#123b67;white-space:nowrap}
+.prev-cell{font-size:12px;color:var(--muted);white-space:nowrap}
+.nutri-formulas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;padding:14px;background:#f7fbff;border:1px solid var(--line);border-radius:16px}
+.nf-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.nf-box small{display:block;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--green)}
+.nf-box strong{display:block;font-size:15px;color:#123b67;margin:2px 0}
+.nf-box span{display:block;font-size:11px;color:var(--muted);line-height:1.35}
+.nutri-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+.nutri-table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.nutri-table th{background:#edf5ff;color:#123b67;text-align:left;padding:12px 14px;font-size:12px;letter-spacing:.4px;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.nutri-table td{padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.nutri-table tr:last-child td{border-bottom:0}
+.nutri-table input,.nutri-table select{padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:13px;min-height:38px}
+.nutri-table .qty-col{width:105px}
+.nutri-table .unit-col{width:86px}
+.nutri-table .act-col{width:54px;text-align:center}
+.nutri-del{background:transparent;border:1px solid #d97468;color:#a93226;border-radius:8px;width:34px;height:34px;cursor:pointer;font-weight:700;font-size:15px}
+.nutri-del:hover{background:#a9322614}
+.nutri-summary-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px;padding:12px 16px;background:#edf5ff;border:1px solid #9fc4ea;border-radius:12px;font-size:13px;color:#123b67}
+.nutri-notes-box{margin-top:18px}
+.nutri-notes-box label{font-size:12px;font-weight:700;color:#123b67;margin-bottom:6px}
+.nutri-notes-box textarea{background:#fff;min-height:86px}
+.nutri-disclaimer{margin-top:16px;padding:12px 15px;border-radius:12px;background:#fff7e6;border:1.5px solid #f0b429;color:#5a3c00;font-size:12px;line-height:1.55}
+.nutri-disclaimer strong{color:#8a5300}
+.print-sign{display:none;margin-top:24px;padding-top:14px;border-top:1px solid #ccc;justify-content:space-between;font-size:12px;color:#333}
+.warn-ico{width:60px;height:60px;border-radius:50%;background:#fff3cd;color:#b26a00;border:2px solid #f0b429;display:grid;place-items:center;font-size:30px;font-weight:800;margin:0 auto 14px}
+.btn.outline-blue{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.outline-blue:hover{background:#edf5ff}
+@media(max-width:900px){.nutri-form-grid{grid-template-columns:1fr 1fr}.nutri-meta,.nutri-formulas{grid-template-columns:1fr 1fr}.ing-add-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.nutri-form-grid,.nutri-meta,.nutri-formulas,.ing-add-grid{grid-template-columns:1fr}.print-head-meta{text-align:left}}
+@media print{
+  body *{visibility:hidden}
+  #nutriPrintArea,#nutriPrintArea *{visibility:visible}
+  #nutriPrintArea{position:absolute;left:0;top:0;width:100%;padding:10px;background:#fff!important;color:#000!important}
+  .no-print,.nutri-table .act-col{display:none!important}
+  .nutri-table-wrap{overflow:visible;border:1px solid #bbb}
+  .nutri-table{min-width:0}
+  .nutri-table input,.nutri-table select,.nutri-notes-box textarea{border:0!important;background:transparent!important;padding:2px 0!important;box-shadow:none!important;-webkit-appearance:none;appearance:none;color:#000!important}
+  .print-sign{display:flex!important}
+}
 </style></head><body>
 <nav aria-label="Main navigation"><div class="wrap"><a class="brand" href="#top"><img src="/assets/logo.png" alt="Zubair Veterinary Clinic Burewala logo"></a>
-<ul><li><a href="#top">Home</a></li><li><a href="#services">Services</a></li><li><a href="#book">Book a Visit</a></li><li><a href="#cases">Our Work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul><li><a href="#top">Home</a></li><li><a href="#services">Services</a></li><li><a href="#nutrition">Nutrition</a></li><li><a href="#book">Book a Visit</a></li><li><a href="#cases">Our Work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li></ul>
 <a class="btn y" href="#book" style="padding:10px 22px;font-size:14px">Book Now</a></div></nav>
 
 <main>
@@ -399,6 +488,222 @@ footer h4{color:#bfe1ff}footer a:hover{color:#fff}
 <div class="area-pills rv" aria-label="Areas served in and around Burewala"><span>Burewala City</span><span>Gaggo Mandi</span><span>District Vehari</span><span>Sheikh Fazil</span><span>Arifwala Road</span><span>Chichawatni Road</span><span>Surrounding Chaks &amp; Farms</span></div>
 </div></section>
 
+<section id="nutrition"><div class="wrap">
+<div class="nutri-banner rv">
+  <div>
+    <span class="eyebrow">Animal Nutrition &amp; Ration Planner</span>
+    <h2>Auto Feed Plan Calculator</h2>
+    <p class="lead">Select your animal, body weight, pregnancy stage, and lactation stage to auto-calculate a balanced daily feed ration. Edit any ingredient later and print out the feed chart.</p>
+  </div>
+  <button class="btn y" id="openNutritionBtn" type="button" aria-expanded="false" aria-controls="nutriPanel">Open Feed Calculator &#8594;</button>
+</div>
+
+<div class="nutri-panel" id="nutriPanel">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>
+      <span class="eyebrow" id="nutriKicker">Step-by-Step Feed Formulation</span>
+      <h3 id="nutriMainTitle" style="margin:4px 0 0;font-size:22px">Animal Nutrition &amp; Ration Planner</h3>
+    </div>
+    <div class="nutri-head-btns">
+      <button class="btn lang-btn" id="nutriLangBtn" type="button">اردو / English</button>
+      <button class="btn outline-blue" id="closeNutritionBtn" type="button" style="padding:8px 16px;font-size:13px">Hide Calculator</button>
+    </div>
+  </div>
+
+  <div class="nutri-steps" role="tablist" aria-label="Feed calculator steps">
+    <button class="nutri-step-pill active" id="stepPill1" type="button">1. Animal Details</button>
+    <button class="nutri-step-pill" id="stepPill2" type="button">2. Your Current Ingredients</button>
+    <button class="nutri-step-pill" id="stepPill3" type="button">3. Generated Feed Plan &amp; Print</button>
+  </div>
+
+  <div class="nutri-step-box active" id="nutriStep1">
+  <form id="nutriForm">
+    <div class="nutri-form-grid">
+      <div>
+        <label for="nAnimal">Animal Category *</label>
+        <select id="nAnimal" required>
+          <option value="cow">Adult Cow / Dairy Cattle</option>
+          <option value="buffalo">Adult Buffalo</option>
+          <option value="closeup">Close-up / Dry Pregnant Cow</option>
+          <option value="heifer">Heifer / Grower</option>
+          <option value="goat">Goat / Sheep</option>
+        </select>
+      </div>
+      <div>
+        <label for="nWeight">Body Weight &mdash; BW (kg) *</label>
+        <input id="nWeight" type="number" min="15" max="1200" step="1" value="600" placeholder="e.g. 600" required>
+      </div>
+      <div>
+        <label for="nPreg">Stage of Pregnancy *</label>
+        <select id="nPreg" required>
+          <option value="none">Non-Pregnant (Open)</option>
+          <option value="early">Early Pregnancy (1&ndash;3 months)</option>
+          <option value="mid">Mid Pregnancy (4&ndash;6 months)</option>
+          <option value="late">Late Pregnancy / Close-up (7&ndash;9 months)</option>
+        </select>
+      </div>
+      <div>
+        <label for="nLact">Stage of Lactation *</label>
+        <select id="nLact" required>
+          <option value="early">Early Lactation (0&ndash;100 days)</option>
+          <option value="mid">Mid Lactation (100&ndash;200 days)</option>
+          <option value="late">Late Lactation (200+ days)</option>
+          <option value="dry">Dry / Non-Lactating</option>
+        </select>
+      </div>
+      <div>
+        <label for="nMilk">Daily Milk Yield &mdash; MY (kg / L)</label>
+        <input id="nMilk" type="number" min="0" max="70" step="0.5" value="30" placeholder="e.g. 30 (0 if dry)">
+      </div>
+      <div>
+        <label for="nFat">Milk Fat %</label>
+        <input id="nFat" type="number" min="1" max="12" step="0.1" value="4.0" placeholder="e.g. 4.0">
+      </div>
+      <div>
+        <label for="nProt">Milk Protein %</label>
+        <input id="nProt" type="number" min="1" max="8" step="0.1" value="3.2" placeholder="e.g. 3.2">
+      </div>
+      <div>
+        <label for="nLR">Lactometer Reading (LR) for SNF</label>
+        <input id="nLR" type="number" min="15" max="40" step="0.5" value="29" placeholder="e.g. 29">
+      </div>
+      <div>
+        <label for="nWOL">Week of Lactation (WOL)</label>
+        <input id="nWOL" type="number" min="1" max="60" step="1" value="12" placeholder="e.g. 12">
+      </div>
+      <div style="grid-column:1 / -1">
+        <label for="nOwner">Farm / Animal Name (for Print Sheet)</label>
+        <input id="nOwner" type="text" maxlength="60" placeholder="Optional (e.g. Cow #12 / Chaudhary Dairy Farm Burewala)">
+      </div>
+    </div>
+    <div class="nutri-actions">
+      <button class="btn g" id="step1NextBtn" type="submit">Next: Add Your Current Ingredients &#8594;</button>
+    </div>
+  </form>
+  </div>
+
+  <div class="nutri-step-box" id="nutriStep2">
+    <div style="margin-bottom:10px">
+      <span class="eyebrow" id="step2Eyebrow">Step 2 &middot; Current Farm Ingredients</span>
+      <h4 id="step2Title" style="margin:4px 0 4px;font-size:19px;color:#123b67">What ingredients are you currently feeding your animal?</h4>
+      <p id="step2Desc" style="margin:0;font-size:13px;color:var(--muted)">Add your current ingredients one by one (click quick suggestions or type/click the input box to see the full list of 40+ ingredients). We will balance your exact ingredients to match Target DMI.</p>
+    </div>
+
+    <div class="nutri-summary-bar" id="step2TargetBar" style="margin-bottom:14px"></div>
+
+    <div id="quickChipsLabel" style="font-size:12px;font-weight:700;color:#123b67">Quick Suggestions (click to fill &amp; add):</div>
+    <div class="ing-chips" id="ingQuickChips"></div>
+
+    <datalist id="ingMasterList"></datalist>
+
+    <div class="ing-add-grid">
+      <div>
+        <label for="curIngName" id="lblCurIngName">Ingredient Name (click for full list) *</label>
+        <input id="curIngName" list="ingMasterList" type="text" autocomplete="off" placeholder="Click or type: Berseem, Silage, Toori, Wanda, Khal...">
+      </div>
+      <div>
+        <label for="curIngCat" id="lblCurIngCat">Type / Category</label>
+        <select id="curIngCat">
+          <option value="forage">Green Fodder / Silage</option>
+          <option value="dry">Dry Roughage (Toori/Hay)</option>
+          <option value="conc">Concentrate / Wanda / Grain</option>
+          <option value="mineral">Mineral / Salt / Supplement</option>
+        </select>
+      </div>
+      <div>
+        <label for="curIngQty" id="lblCurIngQty">Current Qty</label>
+        <input id="curIngQty" type="number" step="0.1" min="0" value="15">
+      </div>
+      <div>
+        <label for="curIngUnit" id="lblCurIngUnit">Unit</label>
+        <select id="curIngUnit">
+          <option value="kg">kg</option>
+          <option value="g">g</option>
+        </select>
+      </div>
+      <div>
+        <label for="curIngDm" id="lblCurIngDm">DM %</label>
+        <input id="curIngDm" type="number" step="1" min="1" max="100" value="20">
+      </div>
+      <button class="btn g" id="addCurIngBtn" type="button" style="min-height:44px;padding:10px 18px">+ Add</button>
+    </div>
+
+    <div class="ing-added-list" id="curIngList"></div>
+
+    <div class="nutri-actions">
+      <button class="btn outline-blue" id="backToStep1Btn" type="button">&#8592; Back to Animal Details</button>
+      <button class="btn g" id="generateFromIngBtn" type="button">Generate Balanced Feed Plan &#8594;</button>
+      <button class="btn outline-blue" id="skipUseDefaultBtn" type="button">Skip &amp; Use Default Ration</button>
+    </div>
+  </div>
+
+  <div class="nutri-result" id="nutriResult">
+    <div id="nutriPrintArea">
+      <div class="print-head">
+        <div class="print-head-left">
+          <img src="/assets/logo.png" alt="Zubair Veterinary Clinic Burewala">
+          <div>
+            <div class="print-head-title" id="printHeadTitle">Zubair Veterinary Clinic &mdash; Daily Feed Plan</div>
+            <div class="print-head-sub" id="printHeadSub">Dr Taimoor Abdullah (DVM, RVMP) &middot; Burewala, District Vehari</div>
+          </div>
+        </div>
+        <div class="print-head-meta">
+          <div><strong>Phone / WhatsApp:</strong> 0317-6540125 &middot; 0309-0630441</div>
+          <div id="nutriDateLine"></div>
+          <div id="nutriOwnerLine"></div>
+        </div>
+      </div>
+
+      <div class="nutri-change-banner" id="nutriChangeBanner"></div>
+      <div class="nutri-meta" id="nutriMeta"></div>
+      <div class="nutri-formulas" id="nutriFormulas"></div>
+
+      <div class="nutri-table-wrap">
+        <table class="nutri-table">
+          <thead>
+            <tr>
+              <th id="thIng">Feed Ingredient</th>
+              <th id="thPrev">Previous Qty</th>
+              <th id="thQty" class="qty-col">New Daily Qty</th>
+              <th id="thUnit" class="unit-col">Unit</th>
+              <th id="thDm" class="unit-col">DM %</th>
+              <th id="thDmKg">DM (kg)</th>
+              <th id="thNote">Feeding Schedule / Notes (Editable)</th>
+              <th class="act-col no-print">Del</th>
+            </tr>
+          </thead>
+          <tbody id="nutriRows"></tbody>
+        </table>
+      </div>
+
+      <div class="nutri-summary-bar" id="nutriSummaryBar"></div>
+
+      <div class="nutri-notes-box">
+        <label for="nNotes" id="lblNotes">Veterinary Feeding Instructions (you can edit before printing)</label>
+        <textarea id="nNotes" rows="3"></textarea>
+      </div>
+
+      <div class="nutri-disclaimer" id="nutriDisclaimerBox">
+        <strong>Important Notice &mdash; Contact Your Vet:</strong> This auto-generated feed plan is an estimate only and is not guaranteed to be 100% accurate for every animal. Please contact your veterinarian &mdash; Dr Taimoor Abdullah (DVM, RVMP), Zubair Veterinary Clinic Burewala (0317-6540125 / 0309-0630441) &mdash; for proper information and clinical advice before feeding.
+      </div>
+
+      <div class="print-sign" id="printSignRow">
+        <span><strong>Prepared by:</strong> Zubair Veterinary Clinic, Burewala (Dr Taimoor Abdullah, DVM, RVMP)</span>
+        <span><strong>Signature:</strong> ________________________</span>
+      </div>
+    </div>
+
+    <div class="nutri-actions no-print">
+      <button class="btn outline-blue" id="editIngAgainBtn" type="button">&#8592; Change Current Ingredients</button>
+      <button class="btn outline-blue" id="addFeedRowBtn" type="button">+ Add Feed Item</button>
+      <button class="btn outline-blue" id="resetFeedBtn" type="button">&#8634; Reset Auto Plan</button>
+      <button class="btn g" id="printFeedBtn" type="button">&#128424; Print Feed Plan</button>
+      <a class="btn w" id="waFeedBtn" href="#" target="_blank" rel="noopener" style="width:auto">Share on WhatsApp</a>
+    </div>
+  </div>
+</div>
+</div></section>
+
 <section id="cases"><div class="wrap"><div class="rv"><span class="eyebrow">Our Work</span><h2>Recent cases &amp; farm visits</h2><p class="lead">A look at the kind of veterinary work we do on farms and in the clinic in Burewala.</p></div>
 <div class="pgrid">
 <article class="pc rv"><div class="im"><img src="/assets/cattle-ai-heifer.jpg" alt="Artificial insemination in cattle heifer at Zubair Veterinary Clinic Burewala" loading="lazy"></div><div class="tx"><div class="t">Breeding</div><h3>Artificial Insemination in Cattle</h3><p>Guidance on breeding readiness at about 60% of mature weight, timing, nutrition and minerals.</p></div></article>
@@ -424,12 +729,13 @@ footer h4{color:#bfe1ff}footer a:hover{color:#fff}
 <footer id="contact"><div class="wrap"><div class="fgrid">
 <div class="footer-brand"><div class="footer-brand-head"><div class="fl"><img src="/assets/logo.png" alt="Zubair Veterinary Clinic Burewala logo"></div><div><div class="footer-brand-name">Zubair Veterinary Clinic</div><span class="footer-brand-sub">Burewala &middot; Livestock &amp; Pet Care</span></div></div><p class="footer-tagline">Practical, honest veterinary care for farms and pets in Burewala, District Vehari, led by Dr Taimoor Abdullah (DVM, RVMP).</p><div class="footer-services"><span>Cattle &amp; Buffalo</span><span>Goats &amp; Sheep</span><span>Pets</span><span>Farm Visits</span><span>Burewala</span></div>
 <div class="soc"><a href="https://instagram.com/zubairveterinaryclinic" target="_blank" rel="noopener" aria-label="Instagram"><img src="/assets/icon-instagram.png" alt="Zubair Veterinary Clinic Burewala Instagram"></a><a href="https://tiktok.com/@taimoor.abdullah" target="_blank" rel="noopener" aria-label="TikTok"><img src="/assets/icon-tiktok.png" alt="Dr Taimoor Abdullah TikTok"></a></div></div>
-<div><h4>EXPLORE</h4><ul class="footer-links"><li><a href="#top">Home</a></li><li><a href="#services">Services</a></li><li><a href="#book">Book a Visit</a></li><li><a href="#cases">Our Work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h4>EXPLORE</h4><ul class="footer-links"><li><a href="#top">Home</a></li><li><a href="#services">Services</a></li><li><a href="#nutrition">Nutrition</a></li><li><a href="#book">Book a Visit</a></li><li><a href="#cases">Our Work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
 <div><h4>CONTACT THE CLINIC</h4><ul class="footer-contact"><li><span class="contact-mark">DVM</span><span class="contact-detail"><span class="contact-label">Veterinarian</span>Dr Taimoor Abdullah (DVM, RVMP)</span></li><li><span class="contact-mark">&#128205;</span><span class="contact-detail"><span class="contact-label">Location</span>Burewala, District Vehari, Punjab, Pakistan</span></li><li><span class="contact-mark">&#9742;</span><span class="contact-detail"><span class="contact-label">Call / WhatsApp</span><a href="tel:03176540125">03176540125</a><br><a href="tel:03090630441">03090630441</a></span></li><li><span class="contact-mark">@</span><span class="contact-detail"><span class="contact-label">Email</span><span id="fe"><a href="mailto:taimoorabdullahbrw2732@gmail.com">taimoorabdullahbrw2732@gmail.com</a></span></span></li></ul></div></div>
 <div class="copy">&copy; <span id="yr"></span> Zubair Veterinary Clinic, Burewala. All rights reserved.</div></div></footer>
 
 <div class="md" id="bm"><div class="mb"><button class="x" data-c aria-label="Close">&times;</button><div class="ok">&#10003;</div><h3 style="text-align:center" id="bh">Booking details ready</h3><p id="bsum" style="text-align:center;color:var(--text);font-weight:600"></p><p id="btip" style="text-align:center">Your request is being sent to the clinic.</p><div class="acts"><a class="btn w" id="bw" href="#" target="_blank" rel="noopener" style="display:none">Contact us on WhatsApp</a></div><p id="bs" style="margin-top:14px;font-size:12px;text-align:center" aria-live="polite"></p></div></div>
 <div class="md" id="rm"><div class="mb"><button class="x" data-c aria-label="Close">&times;</button><div id="rfw"><h3>Write a review</h3><p>Share your experience with Zubair Veterinary Clinic.</p><form id="rf"><div class="stp" id="stp"><span data-v="1" class="on">★</span><span data-v="2" class="on">★</span><span data-v="3" class="on">★</span><span data-v="4" class="on">★</span><span data-v="5" class="on">★</span></div><div class="fg"><div><label>Your name *</label><input name="n" required maxlength="40"></div><div><label>Village / City</label><input name="w" maxlength="40"></div><div class="full"><label>Your review *</label><textarea name="t" rows="4" required minlength="10" maxlength="400" placeholder="How was your experience?"></textarea></div></div><p id="reviewSubmitStatus" class="review-status" role="status" hidden></p><button class="btn g" type="submit" style="margin-top:16px">Submit Review</button></form></div><div id="rd" style="display:none"><div class="ok">&#10003;</div><h3 id="rdh" style="text-align:center"></h3><p id="rdp" style="text-align:center"></p><div class="acts" id="reviewThanksActions" style="display:none"><a class="btn w" id="reviewThanksWhatsApp" href="#" target="_blank" rel="noopener">Contact us on WhatsApp</a></div></div></div></div>
+<div class="md" id="nutriPrintModal"><div class="mb" id="nutriPrintModalBox"><button class="x" data-c aria-label="Close">&times;</button><div class="warn-ico" aria-hidden="true">!</div><h3 id="npmTitle" style="text-align:center">Important Notice &mdash; Contact Your Vet</h3><p id="npmBody" style="text-align:center;color:var(--text);line-height:1.65">This auto-generated feed plan is an estimate only and may not be 100% accurate for every animal. Please contact Dr Taimoor Abdullah (DVM, RVMP) or your veterinarian for proper information before starting or changing any ration.</p><div class="acts"><button class="btn g" id="npmConfirmPrint" type="button">Proceed &amp; Print Feed Plan</button><a class="btn w" id="npmContactVet" href="https://wa.me/923176540125?text=Assalam%20o%20Alaikum%20Dr%20Taimoor%2C%20I%20generated%20a%20feed%20plan%20on%20your%20website%20and%20want%20proper%20veterinary%20advice." target="_blank" rel="noopener">Contact Vet on WhatsApp (0317-6540125)</a><button class="btn outline-blue" data-c type="button" id="npmCancel" style="justify-content:center;width:100%">Cancel</button></div></div></div>
 <script>
 const CLINIC_EMAIL="taimoorabdullahbrw2732@gmail.com";
 const REVIEWS=[]; // add real client reviews here: {n:"Name",w:"Village, City",t:"Review text"}
@@ -492,4 +798,600 @@ el.classList.remove("name-white");
 type();
 });
 }else{typedNames.forEach(el=>el.textContent=el.dataset.typeName)}
+
+(function(){
+const panel=M("nutriPanel"),openBtn=M("openNutritionBtn"),closeBtn=M("closeNutritionBtn"),langBtn=M("nutriLangBtn"),form=M("nutriForm"),resultBox=M("nutriResult");
+const step1Box=M("nutriStep1"),step2Box=M("nutriStep2"),pill1=M("stepPill1"),pill2=M("stepPill2"),pill3=M("stepPill3");
+const animalEl=M("nAnimal"),weightEl=M("nWeight"),pregEl=M("nPreg"),lactEl=M("nLact"),milkEl=M("nMilk"),fatEl=M("nFat"),protEl=M("nProt"),lrEl=M("nLR"),wolEl=M("nWOL"),ownerEl=M("nOwner");
+const curNameEl=M("curIngName"),curCatEl=M("curIngCat"),curQtyEl=M("curIngQty"),curUnitEl=M("curIngUnit"),curDmEl=M("curIngDm"),curListEl=M("curIngList"),step2TargetBar=M("step2TargetBar"),chipsEl=M("ingQuickChips"),masterListEl=M("ingMasterList");
+const rowsEl=M("nutriRows"),metaEl=M("nutriMeta"),formulasEl=M("nutriFormulas"),changeBannerEl=M("nutriChangeBanner"),summaryEl=M("nutriSummaryBar"),notesEl=M("nNotes"),waBtn=M("waFeedBtn");
+
+let lang="en",baseMetrics=null,lastAutoPlan=null,feedItems=[],currentIngredients=[];
+
+const ING_CATALOG=[
+  {en:"Berseem / Green Fodder",ur:"برسیم / سبز چارہ",cat:"forage",dm:18,qty:25,unit:"kg",quick:true},
+  {en:"Corn / Maize Silage",ur:"مکئی کا سائلیج",cat:"forage",dm:32,qty:18,unit:"kg",quick:true},
+  {en:"Green Maize (Makai Chara)",ur:"سبز مکئی چارہ",cat:"forage",dm:22,qty:25,unit:"kg",quick:true},
+  {en:"Sorghum / Jowar Chara",ur:"جوار چارہ",cat:"forage",dm:24,qty:20,unit:"kg",quick:true},
+  {en:"Lucerne / Alfalfa Green",ur:"لوسن سبز",cat:"forage",dm:22,qty:20,unit:"kg",quick:true},
+  {en:"Sudan Grass / Sadabahar",ur:"سدا بہار گھاس",cat:"forage",dm:22,qty:20,unit:"kg"},
+  {en:"Oats Green (Sabz Jai)",ur:"سبز جئی",cat:"forage",dm:20,qty:20,unit:"kg"},
+  {en:"Bajra / Millet Green",ur:"باجرہ چارہ",cat:"forage",dm:22,qty:20,unit:"kg"},
+  {en:"Sugarcane Tops (Agola)",ur:"گنے کا آکولا",cat:"forage",dm:28,qty:15,unit:"kg"},
+  {en:"Rhodes Grass Green",ur:"روڈز گراس سبز",cat:"forage",dm:25,qty:18,unit:"kg"},
+  {en:"Wheat Straw (Toori)",ur:"گندم کی توڑی",cat:"dry",dm:90,qty:5,unit:"kg",quick:true},
+  {en:"Rice Straw (Parali)",ur:"چاول کی پرالی",cat:"dry",dm:90,qty:4,unit:"kg"},
+  {en:"Rhodes Grass Hay",ur:"روڈز گراس خشک (ہے)",cat:"dry",dm:88,qty:5,unit:"kg",quick:true},
+  {en:"Lucerne / Alfalfa Hay",ur:"لوسن ہے (خشک)",cat:"dry",dm:88,qty:4,unit:"kg"},
+  {en:"Oat Hay",ur:"جئی خشک (ہے)",cat:"dry",dm:88,qty:4,unit:"kg"},
+  {en:"Maize Stover (Kadbi)",ur:"مکئی کی کڑبی",cat:"dry",dm:88,qty:4,unit:"kg"},
+  {en:"Dairy Wanda (18% CP)",ur:"ڈیری ونڈا (18% پروٹین)",cat:"conc",dm:88,qty:6,unit:"kg",quick:true},
+  {en:"Beef / Fattening Wanda",ur:"فٹننگ ونڈا",cat:"conc",dm:88,qty:4,unit:"kg"},
+  {en:"Cottonseed Cake (Khal Banola)",ur:"کھل بنولہ",cat:"conc",dm:90,qty:2,unit:"kg",quick:true},
+  {en:"Mustard / Canola Cake (Khal Sarson)",ur:"کھل سرسوں / کینولا",cat:"conc",dm:90,qty:1.5,unit:"kg"},
+  {en:"Soybean Meal",ur:"سویا بین میل",cat:"conc",dm:89,qty:1.5,unit:"kg",quick:true},
+  {en:"Canola Meal",ur:"کینولا میل",cat:"conc",dm:90,qty:1.5,unit:"kg"},
+  {en:"Sunflower Meal",ur:"سورج مکھی میل",cat:"conc",dm:90,qty:1.5,unit:"kg"},
+  {en:"Corn Gluten Feed (30%)",ur:"کارن گلوٹن فیڈ 30%",cat:"conc",dm:90,qty:2,unit:"kg",quick:true},
+  {en:"Corn Gluten Meal (60%)",ur:"کارن گلوٹن میل 60%",cat:"conc",dm:90,qty:1,unit:"kg"},
+  {en:"Wheat Bran (Chokar)",ur:"گندم کا چوکر",cat:"conc",dm:88,qty:2,unit:"kg",quick:true},
+  {en:"Rice Polish",ur:"رائس پالش",cat:"conc",dm:90,qty:1.5,unit:"kg"},
+  {en:"Maize Grain / Makai Dalia",ur:"مکئی کا دلیہ",cat:"conc",dm:88,qty:2,unit:"kg",quick:true},
+  {en:"Wheat Grain / Gandum Dalia",ur:"گندم کا دلیہ",cat:"conc",dm:88,qty:1.5,unit:"kg"},
+  {en:"Barley Grain (Jau)",ur:"جو کا دلیہ",cat:"conc",dm:88,qty:1.5,unit:"kg"},
+  {en:"Cottonseed (Banola)",ur:"بنولہ",cat:"conc",dm:92,qty:1.5,unit:"kg"},
+  {en:"Molasses (Sheera / Raab)",ur:"شیرہ / راب",cat:"conc",dm:75,qty:0.5,unit:"kg",quick:true},
+  {en:"Sugar Beet Pulp",ur:"چقندر کا گودا",cat:"conc",dm:90,qty:1.5,unit:"kg"},
+  {en:"Chickpea Husk (Chana Chhilka)",ur:"چنا چھلکا",cat:"conc",dm:90,qty:1.5,unit:"kg"},
+  {en:"Mineral Mixture (DCP / Chelated)",ur:"منرل مکسچر (DCP)",cat:"mineral",dm:95,qty:100,unit:"g",quick:true},
+  {en:"Common Salt (Namak)",ur:"سادہ نمک",cat:"mineral",dm:98,qty:50,unit:"g",quick:true},
+  {en:"Sodium Bicarbonate (Meetha Soda)",ur:"میٹھا سوڈا",cat:"mineral",dm:99,qty:50,unit:"g",quick:true},
+  {en:"Bypass Fat",ur:"بائی پاس فیٹ",cat:"mineral",dm:99,qty:150,unit:"g",quick:true},
+  {en:"Toxin Binder",ur:"ٹاکسن بائنڈر",cat:"mineral",dm:95,qty:30,unit:"g"},
+  {en:"Live Yeast / Probiotic",ur:"یسٹ / پروبائیوٹک",cat:"mineral",dm:95,qty:20,unit:"g"},
+  {en:"Calcium / Limestone Powder",ur:"کیلشیم پاؤڈر",cat:"mineral",dm:98,qty:50,unit:"g"},
+  {en:"Urea (Vet Supervised Only)",ur:"یوریا (صرف ڈاکٹر کے مشورے سے)",cat:"mineral",dm:99,qty:30,unit:"g"}
+];
+
+const UI={
+  en:{
+    langBtn:"اردو میں دیکھیں",
+    kicker:"Step-by-Step Feed Formulation",
+    title:"Animal Nutrition & Ration Planner",
+    hide:"Hide Calculator",
+    open:"Open Feed Calculator →",
+    p1:"1. Animal Details",p2:"2. Your Current Ingredients",p3:"3. Generated Feed Plan & Print",
+    s1Next:"Next: Add Your Current Ingredients →",
+    s2Eye:"Step 2 · Current Farm Ingredients",
+    s2Title:"What ingredients are you currently feeding your animal?",
+    s2Desc:"Add your current ingredients one by one (click quick suggestions or click the input box to see the full list of 42 ingredients). We will balance your exact ingredients to match Target DMI.",
+    qLbl:"Quick Suggestions (click to fill & add):",
+    ingLbl:"Ingredient Name (click for full 42+ list) *",
+    ingPh:"Click or type: Berseem, Silage, Toori, Wanda, Khal...",
+    catLbl:"Type / Category",qtyLbl:"Current Qty",unitLbl:"Unit",dmLbl:"DM %",addBtn:"+ Add",
+    back1:"← Back to Animal Details",genBtn:"Generate Balanced Feed Plan →",skipBtn:"Skip & Use Default Ration",
+    editIng:"← Change Current Ingredients",addRow:"+ Add Feed Item",reset:"↺ Reset Auto Plan",print:"🖨 Print Feed Plan",wa:"Share on WhatsApp",
+    prTitle:"Zubair Veterinary Clinic — Daily Feed Plan",prSub:"Dr Taimoor Abdullah (DVM, RVMP) · Burewala, District Vehari",
+    thIng:"Feed Ingredient",thPrev:"Previous Qty",thQty:"New Daily Qty",thUnit:"Unit",thDm:"DM %",thDmKg:"DM (kg)",thNote:"Feeding Schedule / Notes (Editable)",
+    notesLbl:"Veterinary Feeding Instructions (you can edit before printing)",
+    signLeft:"Prepared by: Zubair Veterinary Clinic, Burewala (Dr Taimoor Abdullah, DVM, RVMP)",signRight:"Signature: ________________________",
+    emptyCur:"No ingredient added yet. Click quick suggestions above or select from the input dropdown and click + Add.",
+    animal:{cow:"Adult Cow / Dairy Cattle",buffalo:"Adult Buffalo",closeup:"Close-up / Dry Pregnant",heifer:"Heifer / Grower",goat:"Goat / Sheep"},
+    preg:{none:"Non-Pregnant (Open)",early:"Early Pregnancy (1-3 mo)",mid:"Mid Pregnancy (4-6 mo)",late:"Late / Close-up (7-9 mo)"},
+    lact:{dry:"Dry / Non-Lactating",early:"Early Lactation (0-100 d)",mid:"Mid Lactation (100-200 d)",late:"Late Lactation (200+ d)"},
+    cat:{forage:"Green Fodder / Silage",dry:"Dry Roughage (Toori/Hay)",conc:"Concentrate / Wanda / Grain",mineral:"Mineral / Salt / Supplement"},
+    labels:{nAnimal:"Animal Category *",nWeight:"Body Weight — BW (kg) *",nPreg:"Stage of Pregnancy *",nLact:"Stage of Lactation *",nMilk:"Daily Milk Yield — MY (kg / L)",nFat:"Milk Fat %",nProt:"Milk Protein %",nLR:"Lactometer Reading (LR) for SNF",nWOL:"Week of Lactation (WOL)",nDmiMethod:"DMI Calculation Formula (DVM / NRC Standard)",nOwner:"Farm / Animal Name (for Print Sheet)"}
+  },
+  ur:{
+    langBtn:"Switch to English",
+    kicker:"مرحلہ وار خوراک کی تیاری",
+    title:"جانوروں کی خوراک اور راشن کیلکولیٹر",
+    hide:"کیلکولیٹر بند کریں",
+    open:"فیڈ کیلکولیٹر کھولیں ←",
+    p1:"1۔ جانور کی تفصیلات",p2:"2۔ موجودہ اجزاء (Ingredients)",p3:"3۔ تیار فیڈ پلان اور پرنٹ",
+    s1Next:"آگے بڑھیں: اپنے موجودہ اجزاء شامل کریں ←",
+    s2Eye:"مرحلہ 2 · فارم کے موجودہ اجزاء",
+    s2Title:"آپ پہلے جانور کو کون کون سے اجزاء (چارہ، ونڈا وغیرہ) کھلا رہے ہیں؟",
+    s2Desc:"ایک ایک کر کے اپنے موجودہ اجزاء شامل کریں (نیچے بٹن دبائیں یا ان پٹ باکس پر کلک کر کے 42 اجزاء کی مکمل لسٹ دیکھیں)۔ ہم انہی اجزاء کو Target DMI کے مطابق بیلنس کر کے فیڈ پلان بنائیں گے۔",
+    qLbl:"فوری تجاویز (کلک کریں):",
+    ingLbl:"جزو کا نام (مکمل لسٹ کے لیے کلک کریں) *",
+    ingPh:"کلک کریں یا لکھیں: برسیم، سائلیج، توڑی، ونڈا، کھل...",
+    catLbl:"قسم / کیٹیگری",qtyLbl:"موجودہ مقدار",unitLbl:"یونٹ",dmLbl:"خشک مادہ (DM %)",addBtn:"+ شامل کریں",
+    back1:"→ جانور کی تفصیلات پر واپس",genBtn:"اپنے اجزاء سے بیلنس فیڈ پلان بنائیں ←",skipBtn:"اسکپ کریں اور ڈیفالٹ راشن بنائیں",
+    editIng:"→ موجودہ اجزاء تبدیل کریں",addRow:"+ نیا جزو شامل کریں",reset:"↺ اصل پلان بحال کریں",print:"🖨 فیڈ پلان پرنٹ کریں",wa:"واٹس ایپ پر شیئر کریں",
+    prTitle:"زبیر ویٹرنری کلینک — روزانہ خوراک کا پلان",prSub:"ڈاکٹر تیمور عبداللہ (DVM, RVMP) · بوریوالہ، ضلع وہاڑی",
+    thIng:"خوراک کا جزو",thPrev:"پہلی مقدار",thQty:"نئی روزانہ مقدار",thUnit:"یونٹ",thDm:"DM %",thDmKg:"خشک مادہ (kg)",thNote:"کھلانے کا طریقہ / نوٹس (تبدیل کر سکتے ہیں)",
+    notesLbl:"ڈاکٹر کی ہدایات (پرنٹ سے پہلے تبدیل کر سکتے ہیں)",
+    signLeft:"تیار کردہ: زبیر ویٹرنری کلینک، بوریوالہ (ڈاکٹر تیمور عبداللہ، DVM, RVMP)",signRight:"دستخط: ________________________",
+    emptyCur:"ابھی کوئی جزو شامل نہیں ہوا۔ اوپر فوری بٹن دبائیں یا ان پٹ لسٹ سے منتخب کر کے '+ شامل کریں' دبائیں۔",
+    animal:{cow:"گائے (ڈیری کیٹل)",buffalo:"بھینس",closeup:"کلوز اپ / آخری حمل (خشک)",heifer:"بچھڑی / گروور (Heifer)",goat:"بکری / بھیڑ"},
+    preg:{none:"غیر حاملہ (خالی)",early:"ابتدائی حمل (1 تا 3 ماہ)",mid:"درمیانی حمل (4 تا 6 ماہ)",late:"آخری حمل / کلوز اپ (7 تا 9 ماہ)"},
+    lact:{dry:"خشک / بغیر دودھ",early:"ابتدائی دودھ (0 تا 100 دن)",mid:"درمیانی دودھ (100 تا 200 دن)",late:"آخری دودھ (200+ دن)"},
+    cat:{forage:"سبز چارہ / سائلیج",dry:"خشک چارہ (توڑی / ہے)",conc:"ونڈا / کھل / اناج",mineral:"منرل / نمک / سپلیمنٹ"},
+    labels:{nAnimal:"جانور کی قسم *",nWeight:"جانور کا وزن — BW (کلوگرام) *",nPreg:"حمل کا مرحلہ *",nLact:"دودھ کا مرحلہ *",nMilk:"روزانہ دودھ کی پیداوار (لیٹر / کلو)",nFat:"دودھ میں فیٹ (Fat %)",nProt:"دودھ میں پروٹین (Protein %)",nLR:"لیکٹومیٹر ریڈنگ (LR)",nWOL:"دودھ کا ہفتہ (WOL)",nDmiMethod:"DMI حساب کا فارمولا (DVM / NRC)",nOwner:"فارم یا جانور کا نام (پرنٹ کے لیے)"}
+  }
+};
+
+const CAT_DM={forage:20,dry:90,conc:88,mineral:95};
+const t=()=>UI[lang];
+
+function renderCatalogInputs(){
+  masterListEl.innerHTML=ING_CATALOG.map(it=>`<option value="${E(lang==="ur"?it.ur+" ("+it.en+")":it.en)}"></option>`).join("");
+  chipsEl.innerHTML=ING_CATALOG.filter(x=>x.quick).map((it,idx)=>`<button class="ing-chip" type="button" data-cat-idx="${ING_CATALOG.indexOf(it)}">+ ${E(lang==="ur"?it.ur:it.en)}</button>`).join("");
+}
+
+function findCatalogItem(val){
+  const v=String(val||"").trim().toLowerCase();
+  if(!v)return null;
+  return ING_CATALOG.find(it=>it.en.toLowerCase()===v||it.ur.toLowerCase()===v||(it.ur+" ("+it.en+")").toLowerCase()===v)||null;
+}
+
+function applyLang(){
+  const L=t();
+  panel.classList.toggle("ur",lang==="ur");
+  langBtn.textContent=L.langBtn;
+  M("nutriKicker").textContent=L.kicker;
+  M("nutriMainTitle").textContent=L.title;
+  closeBtn.textContent=L.hide;
+  openBtn.textContent=panel.classList.contains("open")?L.hide:L.open;
+  pill1.textContent=L.p1;pill2.textContent=L.p2;pill3.textContent=L.p3;
+  M("step1NextBtn").textContent=L.s1Next;
+  M("step2Eyebrow").textContent=L.s2Eye;
+  M("step2Title").textContent=L.s2Title;
+  M("step2Desc").textContent=L.s2Desc;
+  M("quickChipsLabel").textContent=L.qLbl;
+  M("lblCurIngName").textContent=L.ingLbl;
+  curNameEl.placeholder=L.ingPh;
+  M("lblCurIngCat").textContent=L.catLbl;
+  M("lblCurIngQty").textContent=L.qtyLbl;
+  M("lblCurIngUnit").textContent=L.unitLbl;
+  M("lblCurIngDm").textContent=L.dmLbl;
+  M("addCurIngBtn").textContent=L.addBtn;
+  M("backToStep1Btn").textContent=L.back1;
+  M("generateFromIngBtn").textContent=L.genBtn;
+  M("skipUseDefaultBtn").textContent=L.skipBtn;
+  M("editIngAgainBtn").textContent=L.editIng;
+  M("addFeedRowBtn").textContent=L.addRow;
+  M("resetFeedBtn").textContent=L.reset;
+  M("printFeedBtn").textContent=L.print;
+  waBtn.textContent=L.wa;
+  M("printHeadTitle").textContent=L.prTitle;
+  M("printHeadSub").textContent=L.prSub;
+  M("thIng").textContent=L.thIng;M("thPrev").textContent=L.thPrev;M("thQty").textContent=L.thQty;M("thUnit").textContent=L.thUnit;M("thDm").textContent=L.thDm;M("thDmKg").textContent=L.thDmKg;M("thNote").textContent=L.thNote;
+  M("lblNotes").textContent=L.notesLbl;
+  M("nutriDisclaimerBox").innerHTML=lang==="ur"
+    ?`<strong>اہم نوٹ — ڈاکٹر سے رابطہ کریں:</strong> یہ خودکار فیڈ پلان صرف ایک عمومی اندازہ ہے اور ہماری طرف سے 100% درست ہونے کی ضمانت نہیں۔ جانور کی صحت کے مطابق صحیح معلومات کے لیے ایک دفعہ ڈاکٹر تیمور عبداللہ (DVM, RVMP)، زبیر ویٹرنری کلینک بوریوالہ (0317-6540125 / 0309-0630441) یا اپنے ویٹرنری ڈاکٹر سے لازمی رابطہ کریں۔`
+    :`<strong>Important Notice &mdash; Contact Your Vet:</strong> This auto-generated feed plan is an estimate only and is not guaranteed to be 100% accurate for every animal. Please contact your veterinarian &mdash; Dr Taimoor Abdullah (DVM, RVMP), Zubair Veterinary Clinic Burewala (0317-6540125 / 0309-0630441) &mdash; for proper information and clinical advice before feeding.`;
+  M("nutriPrintModalBox").style.direction=lang==="ur"?"rtl":"ltr";
+  M("npmTitle").textContent=lang==="ur"?"اہم اطلاع — ڈاکٹر سے رابطہ کریں":"Important Notice — Contact Your Vet";
+  M("npmBody").textContent=lang==="ur"?"یہ خودکار فیڈ پلان ہماری طرف سے 100% درست ہونے کی ضمانت نہیں ہے۔ خوراک شروع یا تبدیل کرنے سے پہلے صحیح معلومات کے لیے ایک دفعہ ڈاکٹر تیمور عبداللہ (DVM, RVMP) یا اپنے ویٹرنری ڈاکٹر سے لازمی رابطہ کریں۔":"This auto-generated feed plan is an estimate only and may not be 100% accurate for every animal. Please contact Dr Taimoor Abdullah (DVM, RVMP) or your veterinarian for proper information before starting or changing any ration.";
+  M("npmConfirmPrint").textContent=lang==="ur"?"سمجھ گیا — پرنٹ جاری رکھیں":"Proceed & Print Feed Plan";
+  M("npmContactVet").textContent=lang==="ur"?"ڈاکٹر سے واٹس ایپ پر رابطہ کریں (0317-6540125)":"Contact Vet on WhatsApp (0317-6540125)";
+  M("npmCancel").textContent=lang==="ur"?"منسوخ کریں":"Cancel";
+  M("printSignRow").innerHTML=`<span><strong>${E(L.signLeft)}</strong></span><span><strong>${E(L.signRight)}</strong></span>`;
+  Object.entries(L.labels).forEach(([id,txt])=>{const lb=form.querySelector(`label[for="${id}"]`);if(lb)lb.textContent=txt;});
+  [...animalEl.options].forEach(o=>{if(L.animal[o.value])o.textContent=L.animal[o.value];});
+  [...pregEl.options].forEach(o=>{if(L.preg[o.value])o.textContent=L.preg[o.value];});
+  [...lactEl.options].forEach(o=>{if(L.lact[o.value])o.textContent=L.lact[o.value];});
+  [...curCatEl.options].forEach(o=>{if(L.cat[o.value])o.textContent=L.cat[o.value];});
+  renderCatalogInputs();
+  if(baseMetrics)renderStep2();
+  if(lastAutoPlan)refreshAllMetrics();
+}
+
+langBtn.addEventListener("click",()=>{lang=lang==="en"?"ur":"en";applyLang();});
+
+const r1=v=>Math.max(0,Math.round(v*10)/10);
+const r2=v=>Math.max(0,Math.round(v*100)/100);
+const r3=v=>Math.max(0,Math.round(v*1000)/1000);
+
+function setStep(step){
+  step1Box.classList.toggle("active",step===1);
+  step2Box.classList.toggle("active",step===2);
+  resultBox.classList.toggle("open",step===3);
+  pill1.className="nutri-step-pill"+(step===1?" active":step>1?" done":"");
+  pill2.className="nutri-step-pill"+(step===2?" active":step>2?" done":"");
+  pill3.className="nutri-step-pill"+(step===3?" active":"");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function togglePanel(show){
+  const isOpen=typeof show==="boolean"?show:!panel.classList.contains("open");
+  panel.classList.toggle("open",isOpen);
+  openBtn.setAttribute("aria-expanded",String(isOpen));
+  openBtn.textContent=isOpen?t().hide:t().open;
+  if(isOpen)panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+openBtn.addEventListener("click",()=>togglePanel());
+closeBtn.addEventListener("click",()=>togglePanel(false));
+
+pill1.addEventListener("click",()=>setStep(1));
+pill2.addEventListener("click",()=>{if(!baseMetrics)baseMetrics=computeMetrics();renderStep2();setStep(2);});
+pill3.addEventListener("click",()=>{if(lastAutoPlan)setStep(3);});
+
+animalEl.addEventListener("change",()=>{
+  const a=animalEl.value;
+  if(a==="cow"){weightEl.value=600;fatEl.value="4.0";protEl.value="3.2";lactEl.value="early";milkEl.value="30";}
+  else if(a==="buffalo"){weightEl.value=550;fatEl.value="6.5";protEl.value="3.8";lactEl.value="early";milkEl.value="14";}
+  else if(a==="closeup"){weightEl.value=600;pregEl.value="late";lactEl.value="dry";milkEl.value="0";}
+  else if(a==="heifer"){weightEl.value=320;pregEl.value="none";lactEl.value="dry";milkEl.value="0";}
+  else if(a==="goat"){weightEl.value=45;fatEl.value="4.5";protEl.value="3.5";lactEl.value="mid";milkEl.value="2";}
+});
+
+lactEl.addEventListener("change",()=>{
+  if(lactEl.value==="dry")milkEl.value="0";
+  else if(!(parseFloat(milkEl.value)>0))milkEl.value=animalEl.value==="goat"?"2":"20";
+});
+
+curCatEl.addEventListener("change",()=>{
+  curDmEl.value=CAT_DM[curCatEl.value]||88;
+  curUnitEl.value=curCatEl.value==="mineral"?"g":"kg";
+});
+
+curNameEl.addEventListener("change",()=>{
+  const hit=findCatalogItem(curNameEl.value);
+  if(hit){curCatEl.value=hit.cat;curDmEl.value=hit.dm;curQtyEl.value=hit.qty;curUnitEl.value=hit.unit;}
+});
+
+function itemDmKg(it){
+  const q=parseFloat(it.qty)||0,dm=parseFloat(it.dm)||0;
+  if(it.unit==="kg")return q*(dm/100);
+  if(it.unit==="g")return (q/1000)*(dm/100);
+  return 0;
+}
+
+function computeMetrics(){
+  const animal=animalEl.value;
+  const BW=Math.max(15,parseFloat(weightEl.value)||600);
+  const preg=pregEl.value;
+  const lact=lactEl.value;
+  const MY=(lact==="dry"||animal==="closeup"||animal==="heifer")?0:Math.max(0,parseFloat(milkEl.value)||0);
+  const fatPct=Math.max(0,parseFloat(fatEl.value)||4.0);
+  const protPct=Math.max(0,parseFloat(protEl.value)||3.2);
+  const LR=Math.max(15,parseFloat(lrEl.value)||29);
+  const WOL=Math.max(1,parseFloat(wolEl.value)||12);
+  const isSmall=animal==="goat";
+  const isHeifer=animal==="heifer";
+  const isCloseUp=animal==="closeup"||(lact==="dry"&&preg==="late");
+
+  const fatYield=MY*(fatPct/100);
+  const protYield=MY*(protPct/100);
+  const fcm4=MY>0?(0.4*MY + 15*fatYield):0;
+  const fcm35=MY>0?((0.4324*MY) + (fatYield*16.216)):0;
+  const ecm=MY>0?(0.327*MY + 12.95*fatYield + 7.2*protYield):0;
+  const snfPct=0.22*fatPct + 0.25*LR + 0.72;
+  const snfKg=MY*(snfPct/100);
+  const scm=MY>0?(12.3*fatYield + 6.56*snfKg - 0.0752*MY):0;
+  const grossEnergyKcal=MY>0?(291.14*MY + 10944*fatYield):0;
+  const milkEnergyMcal=0.360 + 0.0969*fatPct;
+  const lactationPotential=MY>0?Math.round(MY*200):0;
+
+  const approxPct=lact==="early"?0.04:lact==="mid"?0.035:lact==="late"?0.03:(isCloseUp?0.0185:0.025);
+  const dmiApprox=BW*approxPct;
+  const dmiStandard=(0.0185*BW) + (0.305*fcm4);
+  const dmiNRC=MY>0?((0.372*fcm4 + 0.0968*Math.pow(BW,0.75))*(1 - Math.exp(-0.192*(WOL + 3.67)))):dmiStandard;
+  const dmiHeifer1=15.36*(1 - Math.exp(-0.0022*BW));
+  const dmiHeifer2=12.91*(1 - Math.exp(-0.00295*BW));
+
+  let dmiKg=dmiStandard;
+  if(isHeifer)dmiKg=dmiHeifer1;
+  else if(isSmall)dmiKg=dmiApprox;
+  else if(isCloseUp||MY===0)dmiKg=dmiStandard;
+  else dmiKg=dmiStandard;
+  dmiKg=r2(dmiKg);
+
+  let concShare=0.35;
+  if(lact==="early")concShare=0.45;
+  else if(lact==="mid")concShare=0.40;
+  else if(lact==="late")concShare=0.32;
+  else if(isCloseUp)concShare=0.30;
+  else if(isHeifer)concShare=0.30;
+  else concShare=0.22;
+
+  return {animal,BW,preg,lact,MY,fatPct,protPct,LR,WOL,isSmall,isHeifer,isCloseUp,dmiKg,concShare,dmiApprox:r2(dmiApprox),dmiStandard:r2(dmiStandard),dmiNRC:r2(dmiNRC),dmiHeifer1:r3(dmiHeifer1),dmiHeifer2:r2(dmiHeifer2),fatYield:r2(fatYield),fcm4:r2(fcm4),fcm35:r2(fcm35),ecm:r2(ecm),snfPct:r2(snfPct),scm:r2(scm),grossEnergyKcal:Math.round(grossEnergyKcal),milkEnergyMcal:r3(milkEnergyMcal),lactationPotential};
+}
+
+function renderStep2(){
+  const L=t(),m=baseMetrics||computeMetrics();
+  const curDm=r2(currentIngredients.reduce((s,it)=>s+itemDmKg(it),0));
+  const diff=r2(curDm - m.dmiKg);
+  const targetTxt=lang==="ur"?`مطلوبہ DMI (${E(L.animal[m.animal])}، ${m.BW} کلو): ${m.dmiKg} کلوگرام خشک مادہ`:`Target DMI (${E(L.animal[m.animal])}, ${m.BW} kg): ${m.dmiKg} kg DM/day`;
+  const curTxt=currentIngredients.length
+    ?(lang==="ur"?`موجودہ خوراک کا خشک مادہ: <strong>${curDm} kg</strong> (${diff>=0?"+":""}${diff} kg)`:`Current Feed DM: <strong>${curDm} kg</strong> (${diff>=0?"+":""}${diff} kg vs Target)`)
+    :(lang==="ur"?"نیچے اپنے موجودہ اجزاء شامل کریں":"Add your current ingredients below (or skip for default ration)");
+  step2TargetBar.innerHTML=`<span><strong>${targetTxt}</strong></span><span>${curTxt}</span>`;
+
+  if(!currentIngredients.length){
+    curListEl.innerHTML=`<div class="ing-added-item" style="justify-content:center;color:var(--muted)">${E(L.emptyCur)}</div>`;
+    return;
+  }
+  curListEl.innerHTML=currentIngredients.map((it,idx)=>`<div class="ing-added-item">
+    <div><strong>${idx+1}. ${E(it.name)}</strong><span class="ing-badge">${E(L.cat[it.cat]||it.cat)}</span></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span>${lang==="ur"?"موجودہ:":"Current:"} <b>${E(it.qty)} ${E(it.unit)}</b> (DM ${E(it.dm)}% = ${r2(itemDmKg(it))} kg DM)</span>
+      <button class="nutri-del" type="button" data-cur-del="${idx}" aria-label="Remove ingredient">&times;</button>
+    </div>
+  </div>`).join("");
+}
+
+chipsEl.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-cat-idx]");
+  if(!btn)return;
+  const hit=ING_CATALOG[Number(btn.dataset.catIdx)];
+  if(!hit)return;
+  curNameEl.value=lang==="ur"?hit.ur+" ("+hit.en+")":hit.en;
+  curCatEl.value=hit.cat;curDmEl.value=hit.dm;curQtyEl.value=hit.qty;curUnitEl.value=hit.unit;
+  curQtyEl.focus();
+});
+
+M("addCurIngBtn").addEventListener("click",()=>{
+  const name=curNameEl.value.trim();
+  if(!name){curNameEl.focus();return;}
+  const qty=Math.max(0,parseFloat(curQtyEl.value)||0);
+  const dm=Math.min(100,Math.max(1,parseFloat(curDmEl.value)||CAT_DM[curCatEl.value]||88));
+  currentIngredients.push({name,cat:curCatEl.value,qty,unit:curUnitEl.value,dm});
+  curNameEl.value="";
+  renderStep2();
+});
+
+curListEl.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-cur-del]");
+  if(!btn)return;
+  currentIngredients.splice(Number(btn.dataset.curDel),1);
+  renderStep2();
+});
+
+M("backToStep1Btn").addEventListener("click",()=>setStep(1));
+M("editIngAgainBtn").addEventListener("click",()=>{renderStep2();setStep(2);});
+
+function buildPlanFromIngredients(useCustom){
+  const m=computeMetrics();
+  baseMetrics=m;
+  const dmiKg=m.dmiKg;
+  const waterL=Math.round(m.BW*(m.isSmall?0.10:0.09) + m.MY*(m.isSmall?2.5:3.5));
+  const mineralG=m.isSmall?(m.MY>0||m.preg==="late"?25:15):m.isHeifer?50:(m.lact==="early"?120:m.MY>0||m.isCloseUp?90:60);
+  const saltG=m.isSmall?(m.MY>0?15:10):m.isHeifer?25:(m.MY>0?50:35);
+
+  let items=[];
+  if(useCustom&&currentIngredients.length){
+    const targetConcDm=dmiKg*m.concShare;
+    const targetForageDm=dmiKg - targetConcDm;
+    const forageList=currentIngredients.filter(x=>x.cat==="forage"||x.cat==="dry");
+    const concList=currentIngredients.filter(x=>x.cat==="conc");
+    const minList=currentIngredients.filter(x=>x.cat==="mineral");
+
+    const curForageDm=forageList.reduce((s,x)=>s+Math.max(0.1,itemDmKg(x)),0);
+    const curConcDm=concList.reduce((s,x)=>s+Math.max(0.1,itemDmKg(x)),0);
+
+    const effForageTarget=concList.length?targetForageDm:dmiKg;
+    const effConcTarget=forageList.length?targetConcDm:dmiKg;
+
+    forageList.forEach(x=>{
+      const share=Math.max(0.1,itemDmKg(x))/curForageDm;
+      const neededDm=effForageTarget*share;
+      const newQty=x.unit==="g"?Math.round((neededDm/(x.dm/100))*1000):r1(neededDm/(x.dm/100));
+      items.push({name:x.name,cat:x.cat,prevQty:`${x.qty} ${x.unit}`,origName:x.name,origQty:newQty,origUnit:x.unit,origDm:x.dm,qty:newQty,unit:x.unit,dm:x.dm,note:x.cat==="dry"?"Mix well with green fodder (chaffed)":"Split into 2-3 fresh feedings daily"});
+    });
+
+    concList.forEach(x=>{
+      const share=Math.max(0.1,itemDmKg(x))/curConcDm;
+      const neededDm=effConcTarget*share;
+      const newQty=x.unit==="g"?Math.round((neededDm/(x.dm/100))*1000):r1(neededDm/(x.dm/100));
+      items.push({name:x.name,cat:x.cat,prevQty:`${x.qty} ${x.unit}`,origName:x.name,origQty:newQty,origUnit:x.unit,origDm:x.dm,qty:newQty,unit:x.unit,dm:x.dm,note:m.MY>0?"Feed half morning & half evening milking":"Split evenly morning & evening"});
+    });
+
+    minList.forEach(x=>{
+      const newQty=x.qty>0?x.qty:(x.unit==="g"?mineralG:r1(mineralG/1000));
+      items.push({name:x.name,cat:x.cat,prevQty:`${x.qty} ${x.unit}`,origName:x.name,origQty:newQty,origUnit:x.unit,origDm:x.dm,qty:newQty,unit:x.unit,dm:x.dm,note:"Mix thoroughly in concentrate / wanda"});
+    });
+
+    if(!minList.length){
+      items.push({name:"Mineral Mixture (Recommended Addition)",cat:"mineral",prevQty:"Not used",origName:"Mineral Mixture (Recommended Addition)",origQty:mineralG,origUnit:"g",origDm:95,qty:mineralG,unit:"g",dm:95,note:"Essential minerals & vitamins for fertility & milk"});
+    }
+    items.push({name:"Fresh Clean Drinking Water",cat:"water",prevQty:"Ad-lib",origName:"Fresh Clean Drinking Water",origQty:waterL,origUnit:"L",origDm:0,qty:waterL,unit:"L",dm:0,note:"Clean water 3-4 times daily"});
+  }else{
+    const concDm=dmiKg*m.concShare,forageDm=dmiKg - concDm;
+    const concKg=r1(concDm/0.88),greenKg=r1((forageDm*0.60)/0.20),dryKg=r1((forageDm*0.40)/0.90);
+    items=[
+      {name:"Green Fodder (Chara / Berseem / Maize)",cat:"forage",prevQty:"Default",origName:"Green Fodder (Chara / Berseem / Maize)",origQty:greenKg,origUnit:"kg",origDm:20,qty:greenKg,unit:"kg",dm:20,note:"Chaffed & split into 2-3 fresh feedings daily"},
+      {name:"Dry Roughage (Wheat Straw / Toori / Hay)",cat:"dry",prevQty:"Default",origName:"Dry Roughage (Wheat Straw / Toori / Hay)",origQty:dryKg,origUnit:"kg",origDm:90,qty:dryKg,unit:"kg",dm:90,note:"Mix with green fodder to maintain rumen fiber (NDF)"},
+      {name:"Balanced Concentrate / Wanda (16-18% CP)",cat:"conc",prevQty:"Default",origName:"Balanced Concentrate / Wanda (16-18% CP)",origQty:concKg,origUnit:"kg",origDm:88,qty:concKg,unit:"kg",dm:88,note:m.MY>0?"Feed half morning & half evening milking":"Split evenly morning & evening"},
+      {name:"Mineral Mixture (DCP / Chelated Minerals)",cat:"mineral",prevQty:"Default",origName:"Mineral Mixture (DCP / Chelated Minerals)",origQty:mineralG,origUnit:"g",origDm:95,qty:mineralG,unit:"g",dm:95,note:"Mix thoroughly inside wanda / concentrate"},
+      {name:"Common Salt (Namak)"+(m.lact==="early"?" + Soda Bicarb":""),cat:"mineral",prevQty:"Default",origName:"Common Salt (Namak)"+(m.lact==="early"?" + Soda Bicarb":""),origQty:saltG,origUnit:"g",origDm:98,qty:saltG,unit:"g",dm:98,note:"Daily rumen buffer & electrolyte balance"},
+      {name:"Fresh Clean Drinking Water",cat:"water",prevQty:"Ad-lib",origName:"Fresh Clean Drinking Water",origQty:waterL,origUnit:"L",origDm:0,qty:waterL,unit:"L",dm:0,note:"Clean water available ad-libitum (3-4 times/day)"}
+    ];
+  }
+
+  const tips=[];
+  tips.push(lang==="ur"?`روزانہ خشک مادہ (DM) کا ہدف: ${m.dmiKg} کلوگرام۔`:`Recommended daily dry matter intake: ${m.dmiKg} kg/day.`);
+  if(useCustom&&currentIngredients.length)tips.push(lang==="ur"?`آپ کے ${currentIngredients.length} موجودہ اجزاء کے مطابق بیلنس کیا گیا ہے۔`:`Balanced using your ${currentIngredients.length} existing farm ingredient(s).`);
+  if(m.isCloseUp)tips.push(lang==="ur"?"آخری 3 ہفتوں میں زیادہ کیلشیم والے منرلز سے پرہیز کریں تاکہ ملک فیور سے بچاؤ ہو سکے۔":"Close-up Stage: Avoid high-calcium minerals in the last 3 weeks before calving to help prevent milk fever.");
+  if(m.lact==="early")tips.push(lang==="ur"?"ابتدائی دودھ کے مرحلے میں چارہ اور ونڈا متوازن رکھیں اور تازہ صاف پانی ہر وقت میسر رکھیں۔":"Early Lactation: Maintain a balanced forage-to-concentrate ratio (near 55:45) and ensure fresh clean water at all times.");
+  tips.push(lang==="ur"?"خوراک میں کوئی بھی تبدیلی 5 سے 7 دن میں آہستہ آہستہ کریں۔":"Introduce any feed change gradually over 5-7 days.");
+
+  return {...m,usedCustom:Boolean(useCustom&&currentIngredients.length),items,notes:tips.join(" ")};
+}
+
+function refreshAllMetrics(){
+  const p=lastAutoPlan,L=t();
+  if(!p)return;
+  let totalKg=0,totalG=0,totalL=0,activeDm=0,forageDm=0,concDm=0;
+  const changes=[];
+
+  feedItems.forEach((it,idx)=>{
+    const q=parseFloat(it.qty)||0,dm=parseFloat(it.dm)||0;
+    const rowDm=itemDmKg(it);
+    if(it.unit==="kg")totalKg+=q;
+    else if(it.unit==="g")totalG+=q;
+    else if(it.unit==="L")totalL+=q;
+    activeDm+=rowDm;
+    if(it.cat==="forage"||it.cat==="dry")forageDm+=rowDm;
+    else if(it.cat==="conc")concDm+=rowDm;
+
+    const dmEl=document.getElementById("dmCell-"+idx);
+    if(dmEl)dmEl.textContent=it.unit==="L"?"-":r2(rowDm)+" kg";
+
+    const isAdded=it.isCustomAdded;
+    const qtyChanged=!isAdded&&(Number(it.qty)!==Number(it.origQty)||it.unit!==it.origUnit);
+    const dmChanged=!isAdded&&Number(it.dm)!==Number(it.origDm);
+    const nameChanged=!isAdded&&it.name!==it.origName;
+    const rowEl=document.getElementById("nutriRow-"+idx);
+    const diffEl=document.getElementById("diffCell-"+idx);
+    if(rowEl)rowEl.classList.toggle("row-changed",isAdded||qtyChanged||dmChanged||nameChanged);
+
+    if(isAdded){
+      changes.push(`${lang==="ur"?"نیا شامل کیا:":"Added:"} <strong>${E(it.name)}</strong> (${E(it.qty)} ${E(it.unit)}, DM ${E(it.dm)}%)`);
+      if(diffEl)diffEl.innerHTML=`<span class="diff-tag">${lang==="ur"?"نیا":"Added"}</span>`;
+    }else if(qtyChanged||dmChanged||nameChanged){
+      const parts=[];
+      if(nameChanged)parts.push(`${lang==="ur"?"نام":"Name"}: "${E(it.origName)}" &rarr; "${E(it.name)}"`);
+      if(qtyChanged){
+        const d=r1((parseFloat(it.qty)||0)-(parseFloat(it.origQty)||0));
+        parts.push(`${lang==="ur"?"مقدار":"Qty"}: ${it.origQty} ${it.origUnit} &rarr; ${it.qty} ${it.unit} (${d>=0?"+":""}${d})`);
+      }
+      if(dmChanged)parts.push(`DM%: ${it.origDm}% &rarr; ${it.dm}%`);
+      changes.push(`<strong>${E(it.name)}</strong>: ${parts.join(", ")}`);
+      if(diffEl){
+        const d=r1((parseFloat(it.qty)||0)-(parseFloat(it.origQty)||0));
+        diffEl.innerHTML=qtyChanged?`<span class="diff-tag">${d>=0?"+":""}${d} ${E(it.unit)}</span>`:`<span class="diff-tag">${lang==="ur"?"تبدیل شدہ":"Edited"}</span>`;
+      }
+    }else if(diffEl){
+      diffEl.innerHTML="";
+    }
+  });
+
+  const remainingOrig=new Set(feedItems.filter(x=>!x.isCustomAdded).map(x=>x.origName));
+  p.items.forEach(orig=>{
+    if(!remainingOrig.has(orig.origName))changes.push(`${lang==="ur"?"ختم کیا گیا:":"Removed:"} <strong>${E(orig.origName)}</strong> (${orig.origQty} ${orig.origUnit})`);
+  });
+
+  const activeDmR=r2(activeDm);
+  const dmDiff=r2(activeDmR - p.dmiKg);
+  const pctDiff=p.dmiKg>0?Math.abs(dmDiff/p.dmiKg)*100:0;
+  const dmStatus=pctDiff<=5?"ok-stat":"warn-stat";
+  const fcTotal=forageDm+concDm;
+  const fPct=fcTotal>0?Math.round((forageDm/fcTotal)*100):0;
+  const cPct=fcTotal>0?(100-fPct):0;
+  const totalSolid=r1(totalKg+totalG/1000);
+
+  const liveFcrMY=p.MY>0?r2(activeDmR/p.MY):0;
+  const liveFceMY=activeDmR>0&&p.MY>0?r2(p.MY/activeDmR):0;
+  const liveFceFCM=activeDmR>0&&p.fcm4>0?r2(p.fcm4/activeDmR):0;
+
+  metaEl.innerHTML=`
+    <div class="nutri-stat"><small>${lang==="ur"?"جانور اور وزن":"Animal & Stage"}</small><strong>${E(L.animal[p.animal])} &middot; ${p.BW} kg</strong></div>
+    <div class="nutri-stat ${dmStatus}"><small>${lang==="ur"?"موجودہ DM بمقابلہ ہدف":"Active DM vs Target DMI"}</small><strong>${activeDmR} / ${p.dmiKg} kg DM (${dmDiff>=0?"+":""}${dmDiff})</strong></div>
+    <div class="nutri-stat"><small>${lang==="ur"?"چارہ : ونڈا تناسب":"Forage : Concentrate"}</small><strong>${fPct}% : ${cPct}%</strong></div>
+    <div class="nutri-stat"><small>${lang==="ur"?"کل خوراک اور پانی":"Total Solid & Water"}</small><strong>${totalSolid} kg &middot; ${Math.round(totalL)} L</strong></div>`;
+
+  formulasEl.innerHTML=p.MY>0?`
+    <div class="nf-box"><small>4% FCM &amp; 3.5% FCM</small><strong>${p.fcm4} / ${p.fcm35} kg</strong><span>Fat yield: ${p.fatYield} kg (${p.fatPct}%)</span></div>
+    <div class="nf-box"><small>ECM &amp; SCM</small><strong>${p.ecm} / ${p.scm} kg</strong><span>Protein: ${p.protPct}% &middot; SNF: ${p.snfPct}%</span></div>
+    <div class="nf-box"><small>${lang==="ur"?"دودھ کی توانائی (Energy)":"Milk Energy & GE"}</small><strong>${p.milkEnergyMcal} Mcal/kg</strong><span>Gross Energy: ${p.grossEnergyKcal.toLocaleString()} kcal/d</span></div>
+    <div class="nf-box"><small>${lang==="ur"?"لائیو FCE اور FCR":"Live FCE & FCR (Active DM)"}</small><strong>FCE ${liveFceMY} &middot; FCR ${liveFcrMY}</strong><span>4%FCM FCE: ${liveFceFCM} &middot; Potential: ${p.lactationPotential.toLocaleString()} L</span></div>`
+    :`<div class="nf-box"><small>${lang==="ur"?"مطلوبہ خشک مادہ":"Daily Dry Matter Target"}</small><strong>${p.dmiKg} kg/day</strong><span>${lang==="ur"?"جانور کے وزن اور مرحلے کے مطابق":"Based on body weight & stage"}</span></div>
+    <div class="nf-box"><small>${lang==="ur"?"حمل کا مرحلہ":"Pregnancy Stage"}</small><strong>${E(L.preg[p.preg])}</strong><span>${E(L.animal[p.animal])}</span></div>
+    <div class="nf-box"><small>${lang==="ur"?"دودھ کا مرحلہ":"Lactation Stage"}</small><strong>${E(L.lact[p.lact])}</strong><span>${lang==="ur"?"تناسب:":"Forage:Conc"} ${fPct}% : ${cPct}%</span></div>
+    <div class="nf-box"><small>${lang==="ur"?"موجودہ راشن کا خشک مادہ":"Active Ration DM"}</small><strong>${activeDmR} kg/day</strong><span>${lang==="ur"?"فرق:":"Diff:"} ${dmDiff>=0?"+":""}${dmDiff} kg</span></div>`;
+
+  if(changes.length){
+    changeBannerEl.classList.add("show");
+    changeBannerEl.innerHTML=`<div><strong>&#9998; ${lang==="ur"?`آپ کی تبدیلیاں (${changes.length}) — تمام حساب لائیو اپڈیٹ ہو گیا:`:`Custom Changes Applied (${changes.length}) — All Metrics Updated Live:`}</strong></div>
+      <ul class="nutri-change-list">${changes.map(c=>`<li>${c}</li>`).join("")}</ul>
+      <div style="margin-top:8px"><strong>${lang==="ur"?"مجموعی اثر:":"Overall Impact:"}</strong> Active DM = <strong>${activeDmR} kg</strong> (${dmDiff>=0?"+":""}${dmDiff} kg vs Target ${p.dmiKg} kg) &middot; Forage:Concentrate = <strong>${fPct}:${cPct}</strong>${p.MY>0?` &middot; Live FCE = <strong>${liveFceMY}</strong> &middot; Live FCR = <strong>${liveFcrMY}</strong>`:""}</div>`;
+  }else{
+    changeBannerEl.classList.remove("show");
+    changeBannerEl.innerHTML="";
+  }
+
+  summaryEl.innerHTML=`<span><strong>${lang==="ur"?"موجودہ خشک مادہ:":"Active Supplied DM:"}</strong> ${activeDmR} kg / ${p.dmiKg} kg DM</span><span><strong>${lang==="ur"?"چارہ:ونڈا:":"Forage:Conc:"}</strong> ${fPct}% : ${cPct}%</span><span><strong>${lang==="ur"?"کل خوراک:":"Total Solid:"}</strong> ${totalSolid} kg &middot; <strong>${lang==="ur"?"پانی:":"Water:"}</strong> ${Math.round(totalL)} L</span>`;
+
+  const lines=[
+    "Zubair Veterinary Clinic, Burewala - Daily Feed Plan",
+    `Animal: ${L.animal[p.animal]} (${p.BW} kg)`,
+    `Pregnancy: ${L.preg[p.preg]} | Lactation: ${L.lact[p.lact]}`,
+    `Target DMI: ${p.dmiKg} kg | Active Supplied DM: ${activeDmR} kg (${dmDiff>=0?"+":""}${dmDiff} kg) | F:C ${fPct}:${cPct}`,
+    p.MY>0?`Milk: ${p.MY} L | 4% FCM: ${p.fcm4} | ECM: ${p.ecm} | Live FCE: ${liveFceMY} | FCR: ${liveFcrMY}`:"",
+    ownerEl.value.trim()?`Farm/Animal: ${ownerEl.value.trim()}`:"",
+    "",
+    ...feedItems.map(it=>`- ${it.name}: ${it.qty} ${it.unit} (Prev: ${it.prevQty}, DM ${it.dm}%) - ${it.note}`),
+    "",
+    `Notes: ${notesEl.value.trim()}`
+  ].filter(Boolean).join("\n");
+  waBtn.href=`https://wa.me/${WA}?text=${encodeURIComponent(lines)}`;
+}
+
+function renderRows(){
+  rowsEl.innerHTML=feedItems.map((it,idx)=>`<tr id="nutriRow-${idx}">
+    <td><input type="text" list="ingMasterList" value="${E(it.name)}" data-idx="${idx}" data-field="name" aria-label="Feed ingredient"><div id="diffCell-${idx}"></div></td>
+    <td class="prev-cell">${E(it.prevQty||"-")}</td>
+    <td class="qty-col"><input type="number" step="0.1" min="0" value="${E(it.qty)}" data-idx="${idx}" data-field="qty" aria-label="Quantity"></td>
+    <td class="unit-col"><select data-idx="${idx}" data-field="unit" aria-label="Unit"><option value="kg"${it.unit==="kg"?" selected":""}>kg</option><option value="g"${it.unit==="g"?" selected":""}>g</option><option value="L"${it.unit==="L"?" selected":""}>L</option></select></td>
+    <td class="unit-col"><input type="number" step="1" min="0" max="100" value="${E(it.dm)}" data-idx="${idx}" data-field="dm" aria-label="DM percent"></td>
+    <td class="dm-cell" id="dmCell-${idx}">${it.unit==="L"?"-":r2(itemDmKg(it))+" kg"}</td>
+    <td><input type="text" value="${E(it.note)}" data-idx="${idx}" data-field="note" aria-label="Feeding notes"></td>
+    <td class="act-col no-print"><button class="nutri-del" type="button" data-del="${idx}" aria-label="Remove item">&times;</button></td>
+  </tr>`).join("");
+  refreshAllMetrics();
+}
+
+function showPlan(plan){
+  lastAutoPlan=plan;
+  feedItems=plan.items.map(x=>({...x}));
+  M("nutriDateLine").textContent=(lang==="ur"?"تاریخ: ":"Date: ")+new Date().toLocaleDateString("en-PK",{year:"numeric",month:"short",day:"numeric"});
+  const owner=ownerEl.value.trim();
+  M("nutriOwnerLine").textContent=owner?((lang==="ur"?"فارم / جانور: ":"Farm / Animal: ")+owner):"";
+  notesEl.value=plan.notes;
+  renderRows();
+  setStep(3);
+}
+
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  baseMetrics=computeMetrics();
+  renderStep2();
+  setStep(2);
+});
+
+M("generateFromIngBtn").addEventListener("click",()=>showPlan(buildPlanFromIngredients(true)));
+M("skipUseDefaultBtn").addEventListener("click",()=>showPlan(buildPlanFromIngredients(false)));
+
+rowsEl.addEventListener("input",e=>{
+  const tEl=e.target,idx=tEl.dataset.idx,field=tEl.dataset.field;
+  if(idx===undefined||!field)return;
+  feedItems[Number(idx)][field]=tEl.value;
+  refreshAllMetrics();
+});
+rowsEl.addEventListener("change",e=>{
+  const tEl=e.target,idx=tEl.dataset.idx,field=tEl.dataset.field;
+  if(idx===undefined||!field)return;
+  const i=Number(idx);
+  feedItems[i][field]=tEl.value;
+  if(field==="name"){
+    const hit=findCatalogItem(tEl.value);
+    if(hit){feedItems[i].cat=hit.cat;feedItems[i].dm=hit.dm;feedItems[i].unit=hit.unit;renderRows();return;}
+  }
+  refreshAllMetrics();
+});
+rowsEl.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-del]");
+  if(!btn)return;
+  feedItems.splice(Number(btn.dataset.del),1);
+  renderRows();
+});
+notesEl.addEventListener("input",refreshAllMetrics);
+
+M("addFeedRowBtn").addEventListener("click",()=>{
+  feedItems.push({name:lang==="ur"?"نیا جزو (لسٹ سے منتخب کریں)":"Custom Feed (click to pick from list)",cat:"conc",prevQty:"New",isCustomAdded:true,qty:1,unit:"kg",dm:88,note:"Added custom ingredient"});
+  renderRows();
+});
+M("resetFeedBtn").addEventListener("click",()=>{if(lastAutoPlan)showPlan(lastAutoPlan)});
+M("printFeedBtn").addEventListener("click",()=>{M("nutriPrintModal").classList.add("on")});
+M("npmConfirmPrint").addEventListener("click",()=>{
+  M("nutriPrintModal").classList.remove("on");
+  setTimeout(()=>window.print(),120);
+});
+
+applyLang();
+})();
 </script></body></html>
