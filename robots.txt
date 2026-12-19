@@ -1,8 +1,39 @@
+# Robots.txt for Zubair Veterinary Clinic Burewala (https://zubair-veterinary-clinic.vercel.app/)
+# Explicitly welcomes Search Engines & AI Discovery Agents (GEO / AIO)
+
 User-agent: *
 Allow: /
-
-# Block API routes
 Disallow: /api/
 
-# Sitemap location
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Search & Assistant Crawlers (for AI recommendations & citations)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://zubair-veterinary-clinic.vercel.app/sitemap.xml

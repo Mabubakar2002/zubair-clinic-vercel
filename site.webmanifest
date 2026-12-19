@@ -1,0 +1,21 @@
+{
+  "name": "Zubair Veterinary Clinic — Burewala",
+  "short_name": "Zubair Vet Clinic",
+  "description": "Trusted veterinary clinic near Umer Surgical Hospital, Burewala, District Vehari led by Dr Taimoor Abdullah (DVM, RVMP). Large animals, dairy & goat farm visits, artificial insemination, pet care & 24/7 emergencies.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#edf5ff",
+  "theme_color": "#1769b8",
+  "icons": [
+    {
+      "src": "/assets/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/logo.png",
+      "sizes": "291x320",
+      "type": "image/png"
+    }
+  ]
+}
