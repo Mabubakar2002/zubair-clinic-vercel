@@ -35,6 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -914,8 +915,9 @@ footer h4{color:#bfe1ff}footer a:hover{color:#fff}
       <button class="btn outline-blue" id="addFeedRowBtn" type="button">+ Add Feed Item</button>
       <button class="btn outline-blue" id="resetFeedBtn" type="button">&#8634; Reset Auto Plan</button>
       <button class="btn g" id="printFeedBtn" type="button">&#128424; Print Feed Plan</button>
-      <a class="btn w" id="waFeedBtn" href="#" target="_blank" rel="noopener" style="width:auto">Share on WhatsApp</a>
+      <button class="btn w" id="waFeedBtn" type="button" style="width:auto">&#128196; Send PDF on WhatsApp</button>
     </div>
+    <p id="nutriWaStatus" class="review-status no-print" role="status" hidden></p>
   </div>
 </div>
 </div></section>
@@ -1103,7 +1105,7 @@ const UI={
     ingPh:"Click or type: Berseem, Silage, Toori, Wanda, Khal...",
     catLbl:"Type / Category",qtyLbl:"Current Qty",unitLbl:"Unit",dmLbl:"DM %",addBtn:"+ Add",
     back1:"← Back to Animal Details",genBtn:"Generate Balanced Feed Plan →",skipBtn:"Skip & Use Default Ration",
-    editIng:"← Change Current Ingredients",addRow:"+ Add Feed Item",reset:"↺ Reset Auto Plan",print:"🖨 Print Feed Plan",wa:"Share on WhatsApp",
+    editIng:"← Change Current Ingredients",addRow:"+ Add Feed Item",reset:"↺ Reset Auto Plan",print:"🖨 Print Feed Plan",wa:"📄 Send PDF on WhatsApp",
     prTitle:"Zubair Veterinary Clinic — Daily Feed Plan",prSub:"Dr Taimoor Abdullah (DVM, RVMP) · Near Umer Surgical Hospital, Burewala, District Vehari",
     thIng:"Feed Ingredient",thPrev:"Previous Qty",thQty:"New Daily Qty",thUnit:"Unit",thDm:"DM %",thDmKg:"DM (kg)",thNote:"Feeding Schedule / Notes (Editable)",
     notesLbl:"Veterinary Feeding Instructions (you can edit before printing)",
@@ -1131,7 +1133,7 @@ const UI={
     ingPh:"کلک کریں یا لکھیں: برسیم، سائلیج، توڑی، ونڈا، کھل...",
     catLbl:"قسم / کیٹیگری",qtyLbl:"موجودہ مقدار",unitLbl:"یونٹ",dmLbl:"خشک مادہ (DM %)",addBtn:"+ شامل کریں",
     back1:"→ جانور کی تفصیلات پر واپس",genBtn:"اپنے اجزاء سے بیلنس فیڈ پلان بنائیں ←",skipBtn:"اسکپ کریں اور ڈیفالٹ راشن بنائیں",
-    editIng:"→ موجودہ اجزاء تبدیل کریں",addRow:"+ نیا جزو شامل کریں",reset:"↺ اصل پلان بحال کریں",print:"🖨 فیڈ پلان پرنٹ کریں",wa:"واٹس ایپ پر شیئر کریں",
+    editIng:"→ موجودہ اجزاء تبدیل کریں",addRow:"+ نیا جزو شامل کریں",reset:"↺ اصل پلان بحال کریں",print:"🖨 فیڈ پلان پرنٹ کریں",wa:"📄 واٹس ایپ پر PDF بھیجیں",
     prTitle:"زبیر ویٹرنری کلینک — روزانہ خوراک کا پلان",prSub:"ڈاکٹر تیمور عبداللہ (DVM, RVMP) · نزد عمر سرجیکل ہسپتال، بوریوالہ، ضلع وہاڑی",
     thIng:"خوراک کا جزو",thPrev:"پہلی مقدار",thQty:"نئی روزانہ مقدار",thUnit:"یونٹ",thDm:"DM %",thDmKg:"خشک مادہ (kg)",thNote:"کھلانے کا طریقہ / نوٹس (تبدیل کر سکتے ہیں)",
     notesLbl:"ڈاکٹر کی ہدایات (پرنٹ سے پہلے تبدیل کر سکتے ہیں)",
@@ -1551,7 +1553,7 @@ function refreshAllMetrics(){
     "",
     `Notes: ${notesEl.value.trim()}`
   ].filter(Boolean).join("\n");
-  waBtn.href=`https://wa.me/${WA}?text=${encodeURIComponent(lines)}`;
+  waBtn.dataset.waUrl=`https://wa.me/${WA}?text=${encodeURIComponent(lines)}`;
 }
 
 function renderRows(){
@@ -1623,6 +1625,111 @@ M("printFeedBtn").addEventListener("click",()=>{M("nutriPrintModal").classList.a
 M("npmConfirmPrint").addEventListener("click",()=>{
   M("nutriPrintModal").classList.remove("on");
   setTimeout(()=>window.print(),120);
+});
+
+async function buildFeedPlanPdfFile(){
+  const src=M("nutriPrintArea");
+  const p=lastAutoPlan;
+  const stamp=new Date().toISOString().slice(0,10);
+  const safeAnimal=(p&&p.animal?p.animal:"animal").replace(/[^a-z0-9]+/gi,"-");
+  const fileName=`Zubair_Vet_Feed_Plan_${safeAnimal}_${stamp}.pdf`;
+
+  const host=document.createElement("div");
+  host.style.cssText="position:fixed;left:-10000px;top:0;width:760px;background:#ffffff;color:#10243e;padding:20px;z-index:-1;";
+  if(lang==="ur")host.style.direction="rtl";
+
+  const clone=src.cloneNode(true);
+  clone.querySelectorAll(".no-print,.act-col").forEach(el=>el.remove());
+
+  const srcInputs=src.querySelectorAll("input,select,textarea");
+  const cloneInputs=clone.querySelectorAll("input,select,textarea");
+  cloneInputs.forEach((el,idx)=>{
+    const orig=srcInputs[idx];
+    let val="";
+    if(orig){
+      if(orig.tagName==="SELECT"){
+        const opt=orig.options[orig.selectedIndex];
+        val=opt?opt.textContent:orig.value;
+      }else{
+        val=orig.value;
+      }
+    }
+    const span=document.createElement("div");
+    span.textContent=val;
+    span.style.cssText="font-size:12.5px;color:#10243e;line-height:1.45;white-space:pre-wrap;word-break:break-word;padding:2px 0;";
+    el.replaceWith(span);
+  });
+
+  const tw=clone.querySelector(".nutri-table-wrap");
+  if(tw)tw.style.overflow="visible";
+  const tb=clone.querySelector(".nutri-table");
+  if(tb)tb.style.minWidth="0";
+  const sign=clone.querySelector(".print-sign");
+  if(sign)sign.style.display="flex";
+
+  host.appendChild(clone);
+  document.body.appendChild(host);
+
+  try{
+    const blob=await window.html2pdf().set({
+      margin:[8,8,8,8],
+      filename:fileName,
+      image:{type:"jpeg",quality:0.96},
+      html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},
+      jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
+    }).from(clone).outputPdf("blob");
+    return {file:new File([blob],fileName,{type:"application/pdf"}),blob,fileName};
+  }finally{
+    host.remove();
+  }
+}
+
+waBtn.addEventListener("click",async()=>{
+  const statusEl=M("nutriWaStatus");
+  const showStatus=msg=>{statusEl.textContent=msg;statusEl.hidden=!msg;};
+  if(!lastAutoPlan)return;
+
+  if(typeof window.html2pdf!=="function"){
+    showStatus(lang==="ur"?"PDF لائبریری لوڈ نہیں ہو سکی — واٹس ایپ میسج کھل رہا ہے...":"PDF generator still loading — opening WhatsApp message...");
+    if(waBtn.dataset.waUrl)window.open(waBtn.dataset.waUrl,"_blank","noopener");
+    return;
+  }
+
+  const origLabel=waBtn.textContent;
+  waBtn.disabled=true;
+  waBtn.textContent=lang==="ur"?"PDF تیار ہو رہی ہے...":"Generating PDF...";
+  showStatus(lang==="ur"?"آپ کا فیڈ پلان PDF ڈاکومنٹ تیار ہو رہا ہے...":"Generating your formatted Feed Plan PDF document...");
+
+  try{
+    const {file,blob,fileName}=await buildFeedPlanPdfFile();
+    const shortMsg=lang==="ur"
+      ?`السلام علیکم ڈاکٹر تیمور، زبیر ویٹرنری کلینک بوریوالہ کی ویب سائٹ سے تیار کردہ فیڈ پلان PDF (${fileName}) بھیج رہا ہوں۔`
+      :`Assalam o Alaikum Dr Taimoor, sharing the Daily Feed Plan PDF (${fileName}) generated on Zubair Veterinary Clinic Burewala.`;
+
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:"Zubair Veterinary Clinic - Daily Feed Plan",text:shortMsg});
+      showStatus(lang==="ur"?"PDF ڈاکومنٹ شیئر ہو گیا!":"PDF document shared!");
+    }else{
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");
+      a.href=url;a.download=fileName;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),15000);
+      const waChat=`https://wa.me/${WA}?text=${encodeURIComponent(shortMsg+"\n\n(Attaching PDF document: "+fileName+")")}`;
+      window.open(waChat,"_blank","noopener");
+      showStatus(lang==="ur"?`PDF (${fileName}) ڈاؤن لوڈ ہو گئی ہے! کھلنے والی واٹس ایپ چیٹ میں Document کے طور پر اٹیچ کر دیں۔`:`PDF (${fileName}) downloaded! Attach it as a Document in the opened WhatsApp chat.`);
+    }
+  }catch(err){
+    if(err&&err.name==="AbortError"){
+      showStatus("");
+    }else{
+      showStatus(lang==="ur"?"PDF شیئر کرنے میں مسئلہ آیا — واٹس ایپ چیٹ کھل رہی ہے۔":"Could not share PDF directly — opening WhatsApp chat.");
+      if(waBtn.dataset.waUrl)window.open(waBtn.dataset.waUrl,"_blank","noopener");
+    }
+  }finally{
+    waBtn.disabled=false;
+    waBtn.textContent=origLabel;
+  }
 });
 
 applyLang();
