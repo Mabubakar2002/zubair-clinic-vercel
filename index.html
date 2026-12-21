@@ -547,9 +547,32 @@ footer h4{color:#bfe1ff}footer a:hover{color:#fff}
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:80;display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;background:#0e223d;color:#fff;border:1.5px solid rgba(23,105,184,.55);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 12px 30px rgba(14,34,61,.3);transition:.25s}
 .wa-float:hover{transform:translateY(-3px);background:#1769b8;border-color:#1769b8}
 .wa-float-dot{width:8px;height:8px;border-radius:50%;background:#25d366;box-shadow:0 0 10px #25d366}
+#nutriPrintRoot{display:none}
 @media print{
   @page{size:A4;margin:12mm}
   body{background:#fff!important;color:#000!important}
+  body.printing-feed > *:not(#nutriPrintRoot){display:none!important}
+  body.printing-feed > #nutriPrintRoot{display:block!important;width:100%!important;background:#fff!important;color:#10243e!important;font-family:Poppins,Arial,sans-serif;font-size:12px;line-height:1.5}
+  #nutriPrintRoot .p-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:12px;border-bottom:2px solid #1769b8;margin-bottom:14px}
+  #nutriPrintRoot .p-head-l{display:flex;align-items:center;gap:12px}
+  #nutriPrintRoot .p-head-l img{height:56px;width:auto}
+  #nutriPrintRoot .p-head-t{font-size:17px;font-weight:800;color:#123b67}
+  #nutriPrintRoot .p-head-s{font-size:11px;color:#556b82}
+  #nutriPrintRoot .p-head-r{text-align:right;font-size:11px;color:#334e68}
+  #nutriPrintRoot[dir="rtl"] .p-head-r{text-align:left}
+  #nutriPrintRoot .p-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  #nutriPrintRoot .p-card{border:1px solid #d0e1f2;border-radius:10px;padding:8px 10px;background:#f7fbff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #nutriPrintRoot .p-card small{display:block;font-size:9px;text-transform:uppercase;color:#1769b8;font-weight:700}
+  #nutriPrintRoot .p-card strong{display:block;font-size:12.5px;color:#0e223d;margin-top:2px}
+  #nutriPrintRoot .p-card span{display:block;font-size:10px;color:#556b82}
+  #nutriPrintRoot table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:11.5px}
+  #nutriPrintRoot th,#nutriPrintRoot td{border:1px solid #cbd9ea;padding:7px 8px;text-align:left;vertical-align:top}
+  #nutriPrintRoot[dir="rtl"] th,#nutriPrintRoot[dir="rtl"] td{text-align:right}
+  #nutriPrintRoot th{background:#edf5ff;color:#123b67;font-size:10.5px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #nutriPrintRoot .p-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:9px 12px;background:#edf5ff;border:1px solid #9fc4ea;border-radius:8px;margin-bottom:12px;font-size:11.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #nutriPrintRoot .p-box{border:1px solid #d0e1f2;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:11.5px}
+  #nutriPrintRoot .p-warn{background:#fff8e6;border-color:#f0b429;color:#4a3200;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #nutriPrintRoot .p-sign{display:flex;justify-content:space-between;margin-top:22px;padding-top:12px;border-top:1px solid #bbb;font-size:11px}
   nav,header,footer,.md,.wa-float,main > section:not(#nutrition),.nutri-banner,.nutri-steps,#nutriStep1,#nutriStep2,.nutri-head-btns,.no-print,.nutri-table .act-col{display:none!important}
   #nutrition{padding:0!important;margin:0!important}
   #nutrition .wrap{max-width:100%!important;padding:0!important}
@@ -1625,8 +1648,6 @@ function printFeedDocument(){
   const p=lastAutoPlan,L=t();
   if(!p){window.print();return;}
   const isUr=lang==="ur";
-  const dir=isUr?"rtl":"ltr";
-  const logoUrl=new URL("/assets/logo.png",window.location.href).href;
   const rowsHtml=feedItems.map(it=>`<tr>
     <td><strong>${E(it.name)}</strong></td>
     <td>${E(it.prevQty||"-")}</td>
@@ -1635,62 +1656,33 @@ function printFeedDocument(){
     <td>${it.unit==="L"?"-":r2(itemDmKg(it))+" kg"}</td>
     <td>${E(it.note||"")}</td>
   </tr>`).join("");
-  const changeHtml=changeBannerEl.classList.contains("show")?`<div class="box warn">${changeBannerEl.innerHTML}</div>`:"";
-  const docHtml=`<!DOCTYPE html><html lang="${isUr?"ur":"en"}" dir="${dir}"><head><meta charset="utf-8"><title>${E(L.prTitle)}</title><style>
-    @page{size:A4;margin:12mm}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:${isUr?'"Segoe UI",Tahoma,sans-serif':'Poppins,Arial,sans-serif'};color:#10243e;background:#fff;font-size:12px;line-height:1.5}
-    .head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:12px;border-bottom:2px solid #1769b8;margin-bottom:14px}
-    .head-l{display:flex;align-items:center;gap:12px}
-    .head-l img{height:56px;width:auto}
-    .head-t{font-size:17px;font-weight:800;color:#123b67}
-    .head-s{font-size:11px;color:#556b82}
-    .head-r{text-align:${isUr?"left":"right"};font-size:11px;color:#334e68}
-    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-    .card{border:1px solid #d0e1f2;border-radius:10px;padding:8px 10px;background:#f7fbff}
-    .card small{display:block;font-size:9px;text-transform:uppercase;color:#1769b8;font-weight:700}
-    .card strong{display:block;font-size:12.5px;color:#0e223d;margin-top:2px}
-    .card span{display:block;font-size:10px;color:#556b82}
-    table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:11.5px}
-    th,td{border:1px solid #cbd9ea;padding:7px 8px;text-align:${isUr?"right":"left"};vertical-align:top}
-    th{background:#edf5ff;color:#123b67;font-size:10.5px;text-transform:uppercase}
-    .bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:9px 12px;background:#edf5ff;border:1px solid #9fc4ea;border-radius:8px;margin-bottom:12px;font-size:11.5px}
-    .box{border:1px solid #d0e1f2;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:11.5px}
-    .warn{background:#fff8e6;border-color:#f0b429;color:#4a3200}
-    .sign{display:flex;justify-content:space-between;margin-top:22px;padding-top:12px;border-top:1px solid #bbb;font-size:11px}
-  </style></head><body>
-    <div class="head">
-      <div class="head-l"><img src="${logoUrl}" alt="Zubair Veterinary Clinic"><div><div class="head-t">${E(L.prTitle)}</div><div class="head-s">${E(L.prSub)}</div></div></div>
-      <div class="head-r"><div><strong>Phone / WhatsApp:</strong> 0317-6540125 &middot; 0309-0630441</div><div>${E(M("nutriDateLine").textContent)}</div><div>${E(M("nutriOwnerLine").textContent)}</div></div>
+  const changeHtml=changeBannerEl.classList.contains("show")?`<div class="p-box p-warn">${changeBannerEl.innerHTML}</div>`:"";
+  let root=document.getElementById("nutriPrintRoot");
+  if(!root){
+    root=document.createElement("div");
+    root.id="nutriPrintRoot";
+    document.body.appendChild(root);
+  }
+  root.setAttribute("dir",isUr?"rtl":"ltr");
+  root.innerHTML=`
+    <div class="p-head">
+      <div class="p-head-l"><img src="/assets/logo.png" alt="Zubair Veterinary Clinic"><div><div class="p-head-t">${E(L.prTitle)}</div><div class="p-head-s">${E(L.prSub)}</div></div></div>
+      <div class="p-head-r"><div><strong>Phone / WhatsApp:</strong> 0317-6540125 &middot; 0309-0630441</div><div>${E(M("nutriDateLine").textContent)}</div><div>${E(M("nutriOwnerLine").textContent)}</div></div>
     </div>
     ${changeHtml}
-    <div class="grid4">${metaEl.innerHTML.replace(/nutri-stat/g,"card")}</div>
-    <div class="grid4">${formulasEl.innerHTML.replace(/nf-box/g,"card")}</div>
+    <div class="p-grid4">${metaEl.innerHTML.replace(/nutri-stat/g,"p-card")}</div>
+    <div class="p-grid4">${formulasEl.innerHTML.replace(/nf-box/g,"p-card")}</div>
     <table><thead><tr><th>${E(L.thIng)}</th><th>${E(L.thPrev)}</th><th>${E(L.thQty)}</th><th>${E(L.thDm)}</th><th>${E(L.thDmKg)}</th><th>${E(L.thNote)}</th></tr></thead><tbody>${rowsHtml}</tbody></table>
-    <div class="bar">${summaryEl.innerHTML}</div>
-    <div class="box"><strong>${E(L.notesLbl)}:</strong><br>${E(notesEl.value)}</div>
-    <div class="box warn">${M("nutriDisclaimerBox").innerHTML}</div>
-    <div class="sign"><span><strong>${E(L.signLeft)}</strong></span><span><strong>${E(L.signRight)}</strong></span></div>
-  </body></html>`;
+    <div class="p-bar">${summaryEl.innerHTML}</div>
+    <div class="p-box"><strong>${E(L.notesLbl)}:</strong><br>${E(notesEl.value)}</div>
+    <div class="p-box p-warn">${M("nutriDisclaimerBox").innerHTML}</div>
+    <div class="p-sign"><span><strong>${E(L.signLeft)}</strong></span><span><strong>${E(L.signRight)}</strong></span></div>`;
 
-  const oldFrame=document.getElementById("nutriPrintFrame");
-  if(oldFrame)oldFrame.remove();
-  const iframe=document.createElement("iframe");
-  iframe.id="nutriPrintFrame";
-  iframe.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
-  document.body.appendChild(iframe);
-  const idoc=iframe.contentWindow.document;
-  idoc.open();idoc.write(docHtml);idoc.close();
-  let printed=false;
-  const trigger=()=>{
-    if(printed)return;
-    printed=true;
-    try{iframe.contentWindow.focus();iframe.contentWindow.print();}
-    catch{window.print();}
-  };
-  const logoImg=idoc.querySelector("img");
-  if(logoImg&&!logoImg.complete){logoImg.onload=trigger;logoImg.onerror=trigger;setTimeout(trigger,600);}
-  else{setTimeout(trigger,120);}
+  document.body.classList.add("printing-feed");
+  const cleanup=()=>{document.body.classList.remove("printing-feed");};
+  window.addEventListener("afterprint",cleanup,{once:true});
+  window.print();
+  setTimeout(cleanup,1500);
 }
 
 M("printFeedBtn").addEventListener("click",()=>{M("nutriPrintModal").classList.add("on")});
